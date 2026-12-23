@@ -26,8 +26,8 @@ function serviceWorker(): Plugin {
 }
 
 /**
- * Publishes meals.json: every recipe's name, calories and protein per serving.
- * Rep Coach (Ivan's gym app, on the same address) reads it to log food.
+ * Publishes meals.json: every recipe's name, minutes, calories and protein per serving.
+ * Rep Coach (Ivan's gym app, on the same address) reads it to log food, and Week to plan the cooking.
  */
 function mealsForRepCoach(): Plugin {
   return {
@@ -35,12 +35,13 @@ function mealsForRepCoach(): Plugin {
     apply: 'build',
     generateBundle() {
       const { recipes } = JSON.parse(readFileSync('src/generated/content.json', 'utf8')) as {
-        recipes: { id: string; title: string; mealTypes: string[]; facts: { perServing: { kcal: number; protein: number } } }[];
+        recipes: { id: string; title: string; mealTypes: string[]; prepMinutes: number; cookMinutes: number; facts: { perServing: { kcal: number; protein: number } } }[];
       };
       const meals = recipes.map((r) => ({
         id: r.id,
         title: r.title,
         types: r.mealTypes,
+        minutes: r.prepMinutes + r.cookMinutes,
         kcal: Math.round(r.facts.perServing.kcal),
         protein: Math.round(r.facts.perServing.protein),
       }));
