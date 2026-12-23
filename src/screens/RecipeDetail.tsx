@@ -18,6 +18,7 @@ import { formatAmount, formatEur, zagrebToday } from '../lib/format';
 import { monthOf, seasonalIngredients } from '../lib/seasons';
 import { NUTRIENTS, scaleStep, stepText, stepTip } from '../lib/nutrition';
 import { ESTIMATE, addDays, wholeServings } from '../planner/evaluate';
+import { plateNote } from '../app/coach';
 import type { PlannerRecipe, PlanResult, Slot } from '../planner/types';
 import { IconBack, IconCheck, IconClock, IconFlame, IconHeart, IconSnow, IconSwap, IconThumbDown, IconThumbUp } from '../ui/icons';
 import { mealPortions, takenText } from '../app/pantry';
@@ -82,6 +83,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
   const mealIndex = mealParam != null && d.plan && d.plan.meals[Number(mealParam)]?.recipeId === id ? Number(mealParam) : null;
   // A plan meal is cooked for its eaters plus any later leftover or batch meals.
   const cookFor = wholeServings(mealIndex != null ? mealPortions(d.plan!, mealIndex, d.settings) : portionsFor(d.settings));
+  const plateLine = mealIndex != null ? plateNote(d.plan!, mealIndex, d.settings) : null;
   const laterMeals = mealIndex != null ? d.plan!.meals.filter((m) => m.source === 'leftover' && m.from === mealIndex).length : 0;
   const [servings, setServings] = useState(cookFor);
   const maxServings = Math.max(12, cookFor);
@@ -176,7 +178,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
       <h1 class="detail-title">{r.title}</h1>
       <p class="lead">{r.description}</p>
       <p class="meta big">
-        {minutes(r.facts.totalMinutes)} · {f.kcal} kcal · {Math.round(f.protein)} g protein
+        {minutes(r.facts.totalMinutes)} · {f.kcal} kcal{plateLine ? ' a serving' : ''} · {Math.round(f.protein)} g protein
         {perPerson != null && ` · ${formatEur(perPerson)} per person`}
       </p>
       {r.ahead && (
@@ -204,6 +206,11 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
                 : view.slot === 'breakfast' && r.mealTypes.includes('snack')
                   ? `Cook ${cookFor} servings: one piece is a light breakfast, so everyone gets two or three.`
                   : `Cook ${cookFor} servings: this dish is on the light side, so everyone gets a bigger plate.`}
+            </p>
+          )}
+          {plateLine && (
+            <p class="sub">
+              <strong>{plateLine}</strong>
             </p>
           )}
           {!view.leftover && freeze && (

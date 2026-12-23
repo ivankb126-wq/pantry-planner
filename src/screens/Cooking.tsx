@@ -10,6 +10,7 @@ import { back, go } from '../app/router';
 import { type Amount, useApp } from '../app/state';
 import { scaleStep, stepText, stepTip } from '../lib/nutrition';
 import { wholeServings } from '../planner/evaluate';
+import { plateNote } from '../app/coach';
 import { IconCheck, IconClose, IconThumbDown, IconThumbUp } from '../ui/icons';
 import { Empty, Screen, Sheet } from '../ui/kit';
 import { useWakeLock } from '../ui/wakeLock';
@@ -157,6 +158,7 @@ export function Cooking({ id, mealParam }: { id: string; mealParam: string | nul
   // A plan meal is cooked for its eaters plus any later leftover or batch meals.
   const portions = wholeServings(mealIndex != null ? mealPortions(d.plan!, mealIndex, d.settings) : portionsFor(d.settings));
   const factor = portions / r.servings;
+  const plateLine = mealIndex != null ? plateNote(d.plan!, mealIndex, d.settings) : null;
   const current = r.steps[Math.max(0, step)];
   const text = scaleStep(stepText(current), factor);
   const rawTip = stepTip(current);
@@ -197,6 +199,7 @@ export function Cooking({ id, mealParam }: { id: string; mealParam: string | nul
         <p class="sub">
           For {portions} {portions === 1 ? 'serving' : 'servings'}, about {minutes(r.facts.totalMinutes)}. Tick things off if it helps.
         </p>
+        {plateLine && <p class="step-tip">{plateLine}</p>}
         {ready && <p class="step-tip">{ready}</p>}
         <ul class="get-out" aria-label="Ingredients">
           {ings.map((i) => {
@@ -264,6 +267,11 @@ export function Cooking({ id, mealParam }: { id: string; mealParam: string | nul
         </div>
       )}
       {mins != null && <Timer key={`${step}-${mins}`} minutes={mins} />}
+      {plateLine && step === n - 1 && (
+        <p class="step-tip">
+          <strong>Serving</strong> {plateLine}
+        </p>
+      )}
       {step < n - 1 && (
         <div class="next-card">
           <small>NEXT</small>

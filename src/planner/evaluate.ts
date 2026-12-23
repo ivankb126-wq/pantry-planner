@@ -94,10 +94,21 @@ export function mealSize(
   energyTarget = USUAL_ENERGY,
 ): number {
   const extra = Math.max(0, energyTarget - USUAL_ENERGY);
-  const grow = extra * GROWTH;
   const growMax = extra / 1000;
   const m = meals[i];
   const r = recipeOf(m.recipeId);
+  let grow = extra * GROWTH;
+  if (grow > 0 && (m.slot === 'lunch' || m.slot === 'dinner')) {
+    // A snack, dessert, soup or salad that day already brings part of the extra.
+    let small = 0;
+    for (const o of meals) {
+      if (o.day !== m.day || (o.slot !== 'snack' && o.slot !== 'dessert' && o.slot !== 'starter' && o.slot !== 'side')) continue;
+      const other = recipeOf(o.recipeId);
+      const half = (o.slot === 'starter' || o.slot === 'side') && other?.mealTypes.some((t) => t === 'lunch' || t === 'dinner');
+      small += (other?.facts.perServing.kcal ?? 0) * (half ? STARTER_OF_MAIN : 1);
+    }
+    grow = Math.max(0, grow - small / 2);
+  }
   if (m.slot === 'starter' || m.slot === 'side') {
     return r && r.mealTypes.some((t) => t === 'lunch' || t === 'dinner') ? STARTER_OF_MAIN : 1;
   }
@@ -379,12 +390,14 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
   const T = input.settings.energyTarget * s;
   const proteinTarget = input.settings.proteinTarget ?? DEFAULT_PROTEIN;
   const P = proteinTarget * s;
+  // Eating for training works with a small surplus, so there too much counts sooner.
+  const roomOver = proteinTarget > DEFAULT_PROTEIN ? 0.05 : 0.15;
   const weeks = days / 7;
   const hasMains = mains.length > 0;
   const checks: Check[] = [
-    check('energy', 'Energy', perPersonDay.kcal, `${Math.round(T * 0.95)} to ${Math.round(T * 1.15)} kcal`, perPersonDay.kcal >= 0.95 * T && perPersonDay.kcal <= 1.15 * T),
+    check('energy', 'Energy', perPersonDay.kcal, `${Math.round(T * 0.95)} to ${Math.round(T * (1 + roomOver))} kcal`, perPersonDay.kcal >= 0.95 * T && perPersonDay.kcal <= (1 + roomOver) * T),
     check('protein', 'Protein', perPersonDay.protein, `at least ${Math.round(P)} g`, Math.round(perPersonDay.protein) >= Math.round(P)),
-    check('fibre', 'Fibre', perPersonDay.fibre, `at least ${Math.round(25 * s)} g`, perPersonDay.fibre >= 25 * s),
+    check('fibre', 'Fibre', perPersonDay.fibre, `at least ${Math.round(25 * s)} g`, Math.round(perPersonDay.fibre) >= Math.round(25 * s)),
     check('veg', 'Vegetables and fruit', perPersonDay.vegPortions, `at least ${round1(3 * s)} portions`, perPersonDay.vegPortions >= 3 * s),
     check('sugar', 'Added sugar', perPersonDay.addedSugar, `at most ${Math.round(30 * s)} g`, perPersonDay.addedSugar <= 30 * s),
     check('salt', 'Salt', perPersonDay.salt, `at most ${round1(6 * s)} g`, perPersonDay.salt <= 6 * s),
@@ -402,13 +415,14 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
   const over = cost - input.budget;
   b.budget = over > 0 ? 25 + 40 * over : 0;
   // Too little food is worse than a little too much: the plan aims for the
-  // full target (a few percent under at most) and may go 15 percent over.
+  // full target (a few percent under at most) and may go 15 percent over
+  // (5 percent when somebody eats for training).
   const eUnder = (T - perPersonDay.kcal) / Math.max(1, T);
   const eOver = (perPersonDay.kcal - T) / Math.max(1, T);
   // Each percent under the target costs about 0.8 EUR, and 3 EUR more per
-  // percent below 95 percent; more than 15 percent over costs 2.5 EUR a percent.
+  // percent below 95 percent; going over that room costs 2.5 EUR a percent.
   b.energy =
-    (eUnder > 0 ? eUnder * 80 + Math.max(0, eUnder - 0.05) * 300 : 0) + (eOver > 0.15 ? (eOver - 0.15) * 250 : 0);
+    (eUnder > 0 ? eUnder * 80 + Math.max(0, eUnder - 0.05) * 300 : 0) + (eOver > roomOver ? (eOver - roomOver) * 250 : 0);
   // A protein goal somebody chose (for training) counts about as much as energy.
   b.protein = shortfall(perPersonDay.protein, P) * (proteinTarget > DEFAULT_PROTEIN ? 120 : 25);
   b.fibre = shortfall(perPersonDay.fibre, 25 * s) * 15;

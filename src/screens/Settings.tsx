@@ -12,7 +12,7 @@ import { InstallSteps, isInstalled } from './Install';
 import { storeSummary } from './Plan';
 import { setAllPhotos } from '../app/photos';
 import { saveBackup } from '../app/backup';
-import { parseTargets, TRAINEE_KCAL, TRAINEE_PROTEIN } from '../app/coach';
+import { DEFAULT_TRAINEE, parseTargets, TRAINEE_KCAL, TRAINEE_PROTEIN } from '../app/coach';
 
 function set(p: Partial<Settings>) {
   update((x) => {
@@ -249,9 +249,10 @@ function TrainingGroup({ s }: { s: Settings }) {
         <p class="group-note">
           {s.adults > 1
             ? 'For one of you who trains to gain muscle. The food is cooked for everyone together, and that person takes a bigger plate.'
-            : 'For training to gain muscle: bigger portions and meals with more protein.'}
+            : 'For training to gain muscle: bigger portions and meals with more protein.'}{' '}
+          With Breakfast or Snack off in Meals, the plan leaves room for the ones in Rep Coach.
         </p>
-        <Toggle label="Eat for training" checked={t !== null} onChange={(v) => set({ trainee: v ? { kcal: 2800, protein: 120 } : null })} />
+        <Toggle label="Eat for training" checked={t !== null} onChange={(v) => set({ trainee: v ? DEFAULT_TRAINEE : null })} />
         {t && (
           <>
             <Stepper label="Energy a day" value={t.kcal} {...TRAINEE_KCAL} step={100} onChange={(v) => set({ trainee: { ...t, kcal: v } })} format={(v) => `${v} kcal`} />

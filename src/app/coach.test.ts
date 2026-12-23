@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { MealView, PlanResult } from '../planner/types';
 import { mealSize } from '../planner/evaluate';
-import { coachMeals, parseTargets, targetsPerAdult, weekText } from './coach';
+import { RECIPE_BY_ID } from './catalog';
+import { coachMeals, DEFAULT_TRAINEE, parseTargets, partText, plateNote, targetsPerAdult, weekText } from './coach';
 import { DEFAULT_APP_SETTINGS, type SavedPlan, migrate, emptyData, settingsKey } from './state';
 
 const s = { ...DEFAULT_APP_SETTINGS, adults: 1 };
@@ -45,6 +46,44 @@ describe('portions for a higher target', () => {
     expect(mealSize(meals, 0, recipeOf, 1800)).toBe(1);
     expect(mealSize(meals, 0, recipeOf, 2200)).toBe(1);
     expect(mealSize(meals, 0, recipeOf, 2800)).toBe(1.5);
+  });
+});
+
+describe('a day with more on the table', () => {
+  const recipeOf = (id: string) => ({ mealTypes: [id === 'x' ? 'dinner' : 'snack'], facts: { perServing: { kcal: id === 'x' ? 600 : 300 } } });
+  const meals = [
+    { day: 0, slot: 'dinner' as const, recipeId: 'x', source: 'cook' as const },
+    { day: 0, slot: 'snack' as const, recipeId: 's', source: 'cook' as const },
+  ];
+  it('a snack takes the place of part of the bigger portion', () => {
+    expect(mealSize(meals, 0, recipeOf, 2800)).toBe(1.25);
+    expect(mealSize(meals, 0, recipeOf, 2200)).toBe(1);
+  });
+});
+
+describe('your plate', () => {
+  it('names the part of the pot in words', () => {
+    expect(partText(1)).toBeNull();
+    expect(partText(0.74)).toBe('about three quarters');
+    expect(partText(0.52)).toBe('about half');
+  });
+  it('agrees with the calories sent to Rep Coach', () => {
+    const light = [...RECIPE_BY_ID.values()].find((r) => r.mealTypes.includes('dinner') && r.facts.perServing.kcal > 440 && r.facts.perServing.kcal < 500)!;
+    const plan = { startDate: '2026-12-28', meals: [{ day: 0, slot: 'dinner', recipeId: light.id, source: 'cook' }] } as unknown as SavedPlan;
+    const one = { ...s, meals: ['lunch', 'dinner'] as never, trainee: DEFAULT_TRAINEE };
+    expect(plateNote(plan, 0, { ...one, trainee: null })).toBeNull();
+    const text = plateNote(plan, 0, one)!;
+    expect(text).toMatch(/^Your plate: about .* of what you cook, about \d+ kcal\. Keep the rest/);
+    const size = mealSize(plan.meals, 0, (id) => RECIPE_BY_ID.get(id), targetsPerAdult(one).energy);
+    const v = { date: '2026-12-28', slot: 'dinner', recipeId: light.id, title: light.title, kcal: light.facts.perServing.kcal * size, protein: 40 } as MealView;
+    const sent = coachMeals(plan, { views: [v] } as PlanResult, one)[0].kcal;
+    expect(Math.abs(Number(/about (\d+) kcal/.exec(text)![1]) - sent)).toBeLessThanOrEqual(5);
+    expect(plateNote(plan, 0, { ...one, adults: 2 })).toMatch(/^The plate of the one who trains: about /);
+  });
+  it('switching on by hand gives the same plan as pasting', () => {
+    const pasted = parseTargets(`{"app":"rep-coach","kind":"targets","v":1,"kcal":2800,"protein":120,"own":${JSON.stringify(DEFAULT_TRAINEE.own)}}`);
+    expect(settingsKey({ ...s, trainee: pasted })).toBe(settingsKey({ ...s, trainee: DEFAULT_TRAINEE }));
+    expect(settingsKey({ ...s, trainee })).not.toBe(settingsKey({ ...s, trainee: DEFAULT_TRAINEE }));
   });
 });
 

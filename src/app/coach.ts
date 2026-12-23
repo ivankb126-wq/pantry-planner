@@ -6,11 +6,15 @@
 // Rep Coach also reads meals.json (all recipes, written by vite.config.ts).
 
 import { type MainSlot, type PlanResult, SLOT_ORDER } from '../planner/types';
-import { DEFAULT_PROTEIN, MEAL_SHARE } from '../planner/evaluate';
+import { DEFAULT_PROTEIN, MEAL_SHARE, mealSize, wholeServings } from '../planner/evaluate';
+import { RECIPE_BY_ID } from './catalog';
+import { mealPortions } from './pantry';
 import type { SavedPlan, Settings, Trainee } from './state';
 
 export const TRAINEE_KCAL = { min: 1600, max: 4200 };
 export const TRAINEE_PROTEIN = { min: 60, max: 240 };
+/** Switched on by hand: Rep Coach's own numbers, so pasting them later changes nothing. */
+export const DEFAULT_TRAINEE: Trainee = { kcal: 2800, protein: 120, own: { breakfast: 850, lunch: 750, snack: 400, dinner: 800 } };
 
 /** The JSON part of a pasted text, whatever is written around it. */
 function jsonIn(text: string): unknown {
@@ -70,14 +74,62 @@ export interface CoachMeal {
   protein: number;
 }
 
+/** Rounding down to whole servings can make the pot up to a tenth smaller than planned. */
+function cookedShare(plan: SavedPlan, i: number, s: Settings): number {
+  const m = plan.meals[i];
+  const planned = mealPortions(plan, m?.source === 'leftover' && m.from != null ? m.from : i, s);
+  return planned > 0 ? Math.min(1, wholeServings(planned) / planned) : 1;
+}
+
+const PARTS: [number, string][] = [
+  [1 / 10, 'a tenth'],
+  [1 / 8, 'an eighth'],
+  [1 / 6, 'a sixth'],
+  [1 / 5, 'a fifth'],
+  [1 / 4, 'a quarter'],
+  [1 / 3, 'a third'],
+  [2 / 5, 'two fifths'],
+  [1 / 2, 'half'],
+  [3 / 5, 'three fifths'],
+  [2 / 3, 'two thirds'],
+  [3 / 4, 'three quarters'],
+  [4 / 5, 'four fifths'],
+  [9 / 10, 'nine tenths'],
+];
+
+/** "about three quarters", or null when it is all of it. */
+export function partText(share: number): string | null {
+  if (share > 0.95) return null;
+  return `about ${PARTS.reduce((a, b) => (Math.abs(b[0] - share) < Math.abs(a[0] - share) ? b : a))[1]}`;
+}
+
+/** How much of what is cooked goes on the plate of the person who trains, so the numbers in Rep Coach are true. */
+export function plateNote(plan: SavedPlan, i: number, s: Settings): string | null {
+  const m = plan.meals[i];
+  const r = m && RECIPE_BY_ID.get(m.recipeId);
+  if (!s.trainee || !m || !r) return null;
+  const { energy, plate } = targetsPerAdult(s);
+  const cook = m.source === 'leftover' && m.from != null ? m.from : i;
+  const pot = wholeServings(mealPortions(plan, cook, s));
+  const mine = mealSize(plan.meals, i, (id) => RECIPE_BY_ID.get(id), energy) * plate * cookedShare(plan, i, s);
+  const kcal = Math.round((mine * r.facts.perServing.kcal) / 10) * 10;
+  const who = s.adults > 1 || s.children > 0 ? 'The plate of the one who trains' : 'Your plate';
+  const part = partText(mine / pot);
+  if (!part) return `${who}: all of it, about ${kcal} kcal.`;
+  const later = plan.meals.some((x) => x.source === 'leftover' && x.from === cook);
+  const rest = s.adults === 1 && s.children === 0 && !later && cook === i ? ' Keep the rest for another time.' : '';
+  return `${who}: ${part} of what you cook${cook === i ? '' : ' the first time'}, about ${kcal} kcal.${rest}`;
+}
+
 /** The week for the person who trains. A starter soup and a side salad count with their meal. */
 export function coachMeals(plan: SavedPlan, result: PlanResult, s: Settings): CoachMeal[] {
   const { plate } = targetsPerAdult(s);
   const out: CoachMeal[] = [];
   const extras: { date: string; slot: CoachMeal['slot']; title: string; kcal: number; protein: number }[] = [];
   result.views.forEach((v, i) => {
-    const kcal = v.kcal * plate;
-    const protein = v.protein * plate;
+    const part = plate * cookedShare(plan, i, s);
+    const kcal = v.kcal * part;
+    const protein = v.protein * part;
     if (v.slot === 'starter' || v.slot === 'side') {
       extras.push({ date: v.date, slot: plan.meals[i]?.with ?? 'lunch', title: v.title, kcal, protein });
       return;

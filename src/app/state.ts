@@ -187,7 +187,7 @@ export function emptyData(): AppData {
 
 /** The settings that change what a plan looks like. */
 export function settingsKey(s: Settings): string {
-  return JSON.stringify([s.adults, s.children, s.budget, s.meals, s.diet, s.dislikes, s.stores.map((x) => x.chain + x.storeId), s.storeMode, s.activeStore, s.energyTarget, s.weekdayMaxMinutes, s.newDishEachWeek, s.cookOnceEatTwice, ...(s.weekendClassic ? [] : ['no-weekend-classic']), ...(s.mealPrep ? ['meal-prep'] : []), ...(s.mealPrep && s.mealPrepBig ? ['meal-prep-big'] : []), ...(s.soup !== 'off' ? [`soup-${s.soup}`] : []), ...(s.salad !== 'off' ? [`salad-${s.salad}`] : []), ...(s.trainee ? [`trainee-${s.trainee.kcal}-${s.trainee.protein}`] : [])]);
+  return JSON.stringify([s.adults, s.children, s.budget, s.meals, s.diet, s.dislikes, s.stores.map((x) => x.chain + x.storeId), s.storeMode, s.activeStore, s.energyTarget, s.weekdayMaxMinutes, s.newDishEachWeek, s.cookOnceEatTwice, ...(s.weekendClassic ? [] : ['no-weekend-classic']), ...(s.mealPrep ? ['meal-prep'] : []), ...(s.mealPrep && s.mealPrepBig ? ['meal-prep-big'] : []), ...(s.soup !== 'off' ? [`soup-${s.soup}`] : []), ...(s.salad !== 'off' ? [`salad-${s.salad}`] : []), ...(s.trainee ? [`trainee-${s.trainee.kcal}-${s.trainee.protein}-${JSON.stringify(Object.entries(s.trainee.own ?? {}).sort())}`] : [])]);
 }
 
 // ------------------------------------------------------------------ store

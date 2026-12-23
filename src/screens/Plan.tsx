@@ -193,8 +193,8 @@ function PlanBody({ d, data, result, onSwap, onStore, onNewPlan }: { d: AppData;
       <PrepCard d={d} t={t} />
       <CheckChips checks={result.checks} />
       <WeekList d={d} result={result} t={t} sale={sale} />
-      <NutritionCard checks={result.checks} />
       <CoachCard d={d} result={result} />
+      <NutritionCard checks={result.checks} />
       <LeftAtHome d={d} result={result} t={t} />
       <DealsCard data={data} />
       <SeasonCard />
@@ -416,7 +416,7 @@ function DayMeals({ d, result, t, day, sale, big = false }: { d: AppData; result
             {day === t ? 'Today, ' : ''}
             {dayLong(all[0].v.date)}
           </strong>{' '}
-          {kcal} kcal each
+          {kcal} kcal each{d.settings.trainee && d.settings.adults > 1 ? ' on average' : ''}
         </p>
       )}
       <ul class={`day-meals${big ? ' big' : ''}`}>
@@ -641,7 +641,8 @@ function CoachCard({ d, result }: { d: AppData; result: PlanResult }) {
   const text = trainee ? weekText(d.plan!, result, d.settings) : '';
   // A swapped meal or a new plan has to be copied again.
   useEffect(() => setState('idle'), [text]);
-  if (!trainee) return null;
+  // A finished week has nothing left to send.
+  if (!trainee || todayIndex(d.plan!) >= 7) return null;
   const { plate } = targetsPerAdult(d.settings);
   const copy = async () => {
     try {
