@@ -20,7 +20,10 @@
       { "text": "Stir in the pineapple, ketchup, vinegar, soy sauce and {200 ml} water. Let it bubble for 2 minutes until it turns glossy.", "tip": "Taste it. More vinegar makes it sharper, a little sugar makes it rounder." },
       "Turn the tofu through the sauce and serve at once over the rice, with sesame seeds on top."
     ],
-    "tags": ["vegan", "vegetarian", "quick"], "keepsDays": 2, "equipment": ["large frying pan", "pot"], "illustration": "🍍"
+    "tags": ["vegan", "vegetarian", "quick"], "keepsDays": 2, "equipment": ["large frying pan", "pot"], "illustration": "🍍",
+    "photo": "photos/sweet-sour-tofu.jpg",
+    "photoCredit": "Augapfel, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/47038415@N00/248296419"
   },
   {
     "id": "steamed-egg-prawns-tofu", "title": "Silky steamed eggs with prawns and tofu",
@@ -42,7 +45,10 @@
       { "text": "Lay the prawns on top, cover and steam for 3 to 4 minutes more.", "tip": "Done when the prawns are pink all through and the custard wobbles like jelly." },
       "Spoon the soy sauce over, scatter with sliced spring onion and eat with the rice."
     ],
-    "tags": ["high-protein", "light"], "keepsDays": 1, "equipment": ["wide pot with a lid", "small pot", "shallow heatproof dish", "sieve"], "illustration": "🥚"
+    "tags": ["high-protein", "light"], "keepsDays": 1, "equipment": ["wide pot with a lid", "small pot", "shallow heatproof dish", "sieve"], "illustration": "🥚",
+    "photo": "photos/steamed-egg-prawns-tofu.jpg",
+    "photoCredit": "anokarina, CC BY-SA 2.0",
+    "photoSource": "https://www.flickr.com/photos/anokarina/7306064732"
   },
   {
     "id": "bbq-pork-mince-bowls", "title": "Sticky Chinese BBQ pork mince bowls",
@@ -66,7 +72,10 @@
       { "text": "Pour in the sauce and keep frying on high for 3 minutes, until the liquid is gone and the meat is dark and sticky.", "tip": "High heat matters here: the edges should catch a little and turn crisp." },
       "Serve over the rice with the cucumber, carrot and sliced spring onion."
     ],
-    "tags": ["quick", "kid-friendly", "high-protein"], "keepsDays": 3, "equipment": ["large frying pan", "pot"], "illustration": "🍚"
+    "tags": ["quick", "kid-friendly", "high-protein"], "keepsDays": 3, "equipment": ["large frying pan", "pot"], "illustration": "🍚",
+    "photo": "photos/bbq-pork-mince-bowls.jpg",
+    "photoCredit": "insatiablemunch, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/48041244@N05/15741019566"
   },
   {
     "id": "smoky-hake-broccoli-orzo", "title": "Smoky hake, broccoli and orzo bake",
@@ -89,7 +98,10 @@
       { "text": "Stir in the peas. Pat the fish dry, salt it lightly and lay it on top with the last of the oil. Bake for 10 to 12 minutes more.", "tip": "Done when the fish flakes easily and the orzo is soft. Add a splash of hot water if it looks dry." },
       "Mix the yogurt with the dill and chopped parsley and spoon it over at the table."
     ],
-    "tags": ["high-protein", "one-pot"], "keepsDays": 1, "equipment": ["wide ovenproof pan"], "illustration": "🐟"
+    "tags": ["high-protein", "one-pot"], "keepsDays": 1, "equipment": ["wide ovenproof pan"], "illustration": "🐟",
+    "photo": "photos/smoky-hake-broccoli-orzo.jpg",
+    "photoCredit": "Alpha, CC BY-SA 2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Thalassino_Youvetsi_close-up_-_Hellenic_Republic_AUD24.jpg"
   },
   {
     "id": "creamy-chickpea-tomato-soup", "title": "Creamy chickpea and tomato soup",
@@ -111,7 +123,10 @@
       { "text": "Take the pot off the heat and blend until smooth.", "tip": "Blend for a full minute or two: that is what makes it creamy. If the tomatoes taste sharp, add a pinch of sugar." },
       "Serve with the chickpeas you kept, grated parmesan, parsley, pepper and the bread."
     ],
-    "tags": ["vegetarian", "quick", "freezer-friendly", "comfort"], "keepsDays": 4, "equipment": ["pot", "stick blender"], "illustration": "🍅"
+    "tags": ["vegetarian", "quick", "freezer-friendly", "comfort"], "keepsDays": 4, "equipment": ["pot", "stick blender"], "illustration": "🍅",
+    "photo": "photos/creamy-chickpea-tomato-soup.jpg",
+    "photoCredit": "jules:stonesoup, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/58367355@N00/7184703749"
   },
   {
     "id": "chicken-bean-cassoulet", "title": "Chicken and white bean cassoulet",
@@ -138,7 +153,10 @@
       "Add the beans, bacon, stock cube and {350 ml} water and bring to a simmer. Sit the chicken on top, skin side up, and scatter the tomatoes around.",
       { "text": "Bake uncovered for 35 minutes. Mix the breadcrumbs with the parsley and the rest of the oil, sprinkle over the beans and bake for 10 minutes more.", "tip": "Done when the juices by the bone run clear and the crumbs are golden." }
     ],
-    "tags": ["comfort", "high-protein", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["wide ovenproof pot", "pot"], "illustration": "🍗"
+    "tags": ["comfort", "high-protein", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["wide ovenproof pot", "pot"], "illustration": "🍗",
+    "photo": "photos/chicken-bean-cassoulet.jpg",
+    "photoCredit": "syvwlch, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/27164521@N00/5275391247"
   },
   {
     "id": "egyptian-beef-potatoes", "title": "Tagen lahma (Egyptian baked beef and potatoes)",
@@ -163,7 +181,10 @@
       { "text": "Heat the oven to 180 C. Stir in the potatoes, cut into 3 cm chunks, cover and bake for 45 minutes.", "tip": "The sauce should come almost to the top of the potatoes. Add a little water if it does not." },
       { "text": "Uncover and bake for 20 minutes more.", "tip": "Done when the beef falls apart with a fork and the top has browned a little. Let it stand for 10 minutes before serving." }
     ],
-    "tags": ["comfort", "high-protein", "freezer-friendly", "cook-once-eat-twice"], "keepsDays": 4, "equipment": ["heavy ovenproof pot"], "illustration": "🥔"
+    "tags": ["comfort", "high-protein", "freezer-friendly", "cook-once-eat-twice"], "keepsDays": 4, "equipment": ["heavy ovenproof pot"], "illustration": "🥔",
+    "photo": "photos/egyptian-beef-potatoes.jpg",
+    "photoCredit": "dbgg1979, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/11538141@N08/3962666874"
   },
   {
     "id": "fennel-orange-salad", "title": "Fennel and orange salad",
@@ -183,7 +204,10 @@
       "Slice the onion very thinly and halve the olives.",
       { "text": "Toss everything with the orange juice, lemon juice, oil, parsley, salt and pepper.", "tip": "Half an hour in the fridge softens the fennel and brings the flavours together, but it is good straight away too." }
     ],
-    "tags": ["vegan", "vegetarian", "light", "no-cook", "quick"], "keepsDays": 1, "equipment": ["sharp knife", "large bowl"], "illustration": "🍊"
+    "tags": ["vegan", "vegetarian", "light", "no-cook", "quick"], "keepsDays": 1, "equipment": ["sharp knife", "large bowl"], "illustration": "🍊",
+    "photo": "photos/fennel-orange-salad.jpg",
+    "photoCredit": "judywitts, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/overthetuscanstove/4322168999"
   },
   {
     "id": "smashed-brussels-sprouts", "title": "Crispy smashed Brussels sprouts",
@@ -200,7 +224,10 @@
       { "text": "Drain well and leave to steam dry for 5 minutes. Spread half the oil on a baking tray, set the sprouts on it and press each one flat with the bottom of a glass.", "tip": "Dry sprouts crisp up, wet ones go soggy." },
       { "text": "Drizzle with the rest of the oil, sprinkle with the last of the salt and the pepper and roast for 25 minutes.", "tip": "Do not turn them: the side on the tray gets the crispest. A squeeze of lemon at the end is very good." }
     ],
-    "tags": ["vegan", "vegetarian", "light"], "keepsDays": 1, "equipment": ["pot", "large baking tray"], "illustration": "🥬"
+    "tags": ["vegan", "vegetarian", "light"], "keepsDays": 1, "equipment": ["pot", "large baking tray"], "illustration": "🥬",
+    "photo": "photos/smashed-brussels-sprouts.jpg",
+    "photoCredit": "Missvain, CC0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Belfare_-_October_2024_-_Sarah_Stierch_10.jpg"
   },
   {
     "id": "parmesan-parsnips", "title": "Crunchy parmesan parsnips",
@@ -220,7 +247,10 @@
       "Mix the polenta, grated parmesan, thyme and pepper in a bowl and toss the parsnips in it.",
       { "text": "Tip them carefully onto the hot tray in one layer and roast for 25 to 30 minutes, turning once.", "tip": "Done when they are golden and crisp at the edges." }
     ],
-    "tags": ["vegetarian"], "keepsDays": 2, "equipment": ["pot", "large baking tray"], "illustration": "🧀"
+    "tags": ["vegetarian"], "keepsDays": 2, "equipment": ["pot", "large baking tray"], "illustration": "🧀",
+    "photo": "photos/parmesan-parsnips.jpg",
+    "photoCredit": "missy, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/missy-and-the-universe/3232137888"
   },
   {
     "id": "black-beans-rice", "title": "One-pan black beans and rice",
@@ -243,7 +273,10 @@
       { "text": "Fluff the rice with a fork and fold in the drained, rinsed beans. Cover again and leave off the heat for 5 to 8 minutes.", "tip": "This warms the beans without turning them to mush." },
       "Serve with grated cheddar, sour cream and chopped parsley."
     ],
-    "tags": ["vegetarian", "one-pot"], "keepsDays": 3, "equipment": ["wide pan with a lid"], "illustration": "🫘"
+    "tags": ["vegetarian", "one-pot"], "keepsDays": 3, "equipment": ["wide pan with a lid"], "illustration": "🫘",
+    "photo": "photos/black-beans-rice.jpg",
+    "photoCredit": "Brett Oblack, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/step1network/4458032012"
   },
   {
     "id": "latkes", "title": "Latkes (crispy potato pancakes) with apple sauce",
@@ -265,7 +298,10 @@
       { "text": "Heat the oil in a frying pan on medium-high. Fry flat spoonfuls, a few at a time, for 3 to 5 minutes on each side.", "tip": "Done when deep golden with crisp edges. If liquid gathers in the bowl, squeeze it out of each spoonful. Never leave hot oil alone." },
       "Drain on kitchen paper and eat hot, with the sour cream and apple sauce."
     ],
-    "tags": ["vegetarian", "comfort", "kid-friendly"], "keepsDays": 2, "equipment": ["grater", "clean kitchen towel", "large frying pan", "small pot"], "illustration": "🥔"
+    "tags": ["vegetarian", "comfort", "kid-friendly"], "keepsDays": 2, "equipment": ["grater", "clean kitchen towel", "large frying pan", "small pot"], "illustration": "🥔",
+    "photo": "photos/latkes.jpg",
+    "photoCredit": "Mark Mitchell, CC BY 2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:00_Potato_Latkes.jpg"
   },
   {
     "id": "crispy-cheese-balls", "title": "Crispy fried cheese balls",
@@ -285,7 +321,10 @@
       { "text": "Heat 4 cm of oil in a small deep pot to 170 C. Fry the balls in two batches for 2 minutes each, moving them gently after the first 45 seconds.", "tip": "A crumb of bread should sizzle at once. Never fill the pot more than a third and never leave it alone." },
       { "text": "Drain on kitchen paper and eat right away.", "tip": "They are at their best in the first 5 minutes, while the middle is still melted." }
     ],
-    "tags": ["vegetarian", "festive", "kid-friendly"], "keepsDays": 0, "equipment": ["grater", "small deep pot", "slotted spoon"], "illustration": "🧀"
+    "tags": ["vegetarian", "festive", "kid-friendly"], "keepsDays": 0, "equipment": ["grater", "small deep pot", "slotted spoon"], "illustration": "🧀",
+    "photo": "photos/crispy-cheese-balls.jpg",
+    "photoCredit": "Tamilselvi v, CC BY-SA 4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Chessse_balls.jpg"
   },
   {
     "id": "sticky-toffee-pudding", "title": "Sticky toffee pudding",
@@ -309,7 +348,10 @@
       { "text": "For the sauce, simmer the rest of the butter and sugar with {120 ml} of the cream for 3 minutes, stirring, until it coats a spoon. Off the heat, stir in the rest of the cream.", "tip": "Boiling sugar burns badly, so do not taste it hot. With white sugar the sauce is paler but still good." },
       { "text": "Prick the warm cake all over, pour on half the sauce and serve with the rest.", "tip": "Cut squares freeze well. Warm them up with a spoon of sauce." }
     ],
-    "tags": ["vegetarian", "comfort", "festive", "freezer-friendly", "make-ahead"], "keepsDays": 4, "equipment": ["22 cm cake tin", "mixer", "stick blender", "small pot"], "illustration": "🍮"
+    "tags": ["vegetarian", "comfort", "festive", "freezer-friendly", "make-ahead"], "keepsDays": 4, "equipment": ["22 cm cake tin", "mixer", "stick blender", "small pot"], "illustration": "🍮",
+    "photo": "photos/sticky-toffee-pudding.jpg",
+    "photoCredit": "Chalk and Cheese, CC BY 2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:StickyToffeePudding_(cropped).jpg"
   },
   {
     "id": "cranberry-orange-chicken", "title": "Cranberry orange roast chicken",
@@ -334,7 +376,10 @@
       { "text": "Brush the skin with the rest of the mustard and honey and roast for 15 minutes more.", "tip": "Done when the juices by the bone run clear. Cover loosely if the glaze gets too dark." },
       "Lift out the chicken and stir the butter into the sauce. Serve with the potatoes and the second orange, sliced."
     ],
-    "tags": ["festive", "high-protein"], "keepsDays": 3, "equipment": ["wide ovenproof pan", "pot"], "illustration": "🍊"
+    "tags": ["festive", "high-protein"], "keepsDays": 3, "equipment": ["wide ovenproof pan", "pot"], "illustration": "🍊",
+    "photo": "photos/cranberry-orange-chicken.jpg",
+    "photoCredit": "jeffreyw, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/jeffreyww/16047757477"
   },
   {
     "id": "twice-baked-potatoes", "title": "Twice baked potatoes with bacon and cheese",
@@ -356,7 +401,10 @@
       { "text": "Fill the shells, top with the rest of the cheese and bake for 20 minutes until hot and golden.", "tip": "You can fill them a day ahead and keep them in the fridge. Then give the second bake 10 minutes more." },
       "Scatter with the rest of the spring onions. A green salad next to them makes it a full meal."
     ],
-    "tags": ["comfort", "kid-friendly", "freezer-friendly"], "keepsDays": 3, "equipment": ["baking tray", "frying pan", "potato masher"], "illustration": "🥔"
+    "tags": ["comfort", "kid-friendly", "freezer-friendly"], "keepsDays": 3, "equipment": ["baking tray", "frying pan", "potato masher"], "illustration": "🥔",
+    "photo": "photos/twice-baked-potatoes.jpg",
+    "photoCredit": "Hungry Dudes, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/twohungrydudes/6793352701"
   },
   {
     "id": "ginger-honey-pork-noodles", "title": "Ginger and honey pork noodles",
@@ -379,7 +427,10 @@
       { "text": "Turn the heat down, stir the sauce once more and pour it in. Cook for 1 minute until it thickens, then toss in the beans.", "tip": "Done when the sauce turns shiny and clings to the meat." },
       "Serve over the noodles with sesame seeds."
     ],
-    "tags": ["quick", "high-protein"], "keepsDays": 2, "equipment": ["wok or large frying pan", "pot"], "illustration": "🍜"
+    "tags": ["quick", "high-protein"], "keepsDays": 2, "equipment": ["wok or large frying pan", "pot"], "illustration": "🍜",
+    "photo": "photos/ginger-honey-pork-noodles.jpg",
+    "photoCredit": "pelican, CC BY-SA 2.0",
+    "photoSource": "https://www.flickr.com/photos/pelican/3124419365"
   },
   {
     "id": "turkey-noodle-soup", "title": "Turkey soup with vegetables and pasta",
@@ -402,7 +453,10 @@
       "Bring the soup to a boil and cook the pasta in it for about 8 minutes.",
       { "text": "Return the turkey, or add the leftover meat, and heat for 3 minutes. Stir in the vinegar and taste for salt.", "tip": "The spoon of vinegar wakes the whole pot up. If you want leftovers, cook the pasta separately so it does not swell." }
     ],
-    "tags": ["high-protein", "kid-friendly", "comfort", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["big pot"], "illustration": "🍲"
+    "tags": ["high-protein", "kid-friendly", "comfort", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["big pot"], "illustration": "🍲",
+    "photo": "photos/turkey-noodle-soup.jpg",
+    "photoCredit": "Daderot, CC0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Turkey_noodle_soup_with_carrots_-_Massachusetts.jpg"
   },
   {
     "id": "honey-garlic-chicken", "title": "Honey garlic chicken with rice",
@@ -427,7 +481,10 @@
       { "text": "Stir the sauce again, pour it in and simmer for 2 minutes, scraping the pan, until it thickens.", "tip": "Too thick? A splash of water loosens it." },
       "Turn the chicken through the sauce for 1 minute and serve over the rice with sliced spring onion."
     ],
-    "tags": ["quick", "high-protein", "kid-friendly"], "keepsDays": 3, "equipment": ["large frying pan", "pot"], "illustration": "🍯"
+    "tags": ["quick", "high-protein", "kid-friendly"], "keepsDays": 3, "equipment": ["large frying pan", "pot"], "illustration": "🍯",
+    "photo": "photos/honey-garlic-chicken.jpg",
+    "photoCredit": "hyun chun kim, CC0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dak-gangjeong_3.jpg"
   },
   {
     "id": "chicken-chorizo-ragu", "title": "Chicken and chorizo ragu with potatoes",
@@ -451,6 +508,9 @@
       "Take out the bones, pull the meat apart in the sauce and stir in the lemon juice.",
       { "text": "Spoon over the split potatoes and top with sour cream and parsley.", "tip": "It is just as good over pasta or rice, and it freezes well without the potatoes." }
     ],
-    "tags": ["high-protein", "freezer-friendly", "comfort", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["heavy pot with a lid", "pot"], "illustration": "🥘"
+    "tags": ["high-protein", "freezer-friendly", "comfort", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["heavy pot with a lid", "pot"], "illustration": "🥘",
+    "photo": "photos/chicken-chorizo-ragu.jpg",
+    "photoCredit": "WordRidden, CC BY 2.0",
+    "photoSource": "https://www.flickr.com/photos/wordridden/5336658996"
   }
 ]
