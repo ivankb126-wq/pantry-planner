@@ -20,6 +20,15 @@ export const CHILD_PORTION = 0.6;
 export const MAIN_MIN_KCAL = 600;
 const MAIN_MAX_SCALE = 1.4;
 /**
+ * The minimums here fit the usual 2200 kcal a day. Someone who trains to gain
+ * weight eats more than that: above 2200 each meal grows by half of the extra
+ * (at 2800: 900 kcal mains and a 680 kcal breakfast), up to about double a
+ * light dish. At 2200 or less nothing changes.
+ */
+const USUAL_ENERGY = 2200;
+const GROWTH = 0.5;
+export const DEFAULT_PROTEIN = 60;
+/**
  * The same for breakfast: one oat bar (157 kcal) is not a breakfast. A dish
  * that is also a snack (bars, muffins, scones) is eaten in pieces, so two or
  * three each is normal; a bowl or plate grows by half at most.
@@ -82,7 +91,11 @@ export function mealSize(
   meals: Meal[],
   i: number,
   recipeOf: (id: string) => { mealTypes: string[]; facts: { perServing: { kcal: number } } } | undefined,
+  energyTarget = USUAL_ENERGY,
 ): number {
+  const extra = Math.max(0, energyTarget - USUAL_ENERGY);
+  const grow = extra * GROWTH;
+  const growMax = extra / 1000;
   const m = meals[i];
   const r = recipeOf(m.recipeId);
   if (m.slot === 'starter' || m.slot === 'side') {
@@ -90,12 +103,12 @@ export function mealSize(
   }
   if ((m.slot === 'lunch' || m.slot === 'dinner') && r) {
     const kcal = r.facts.perServing.kcal;
-    return kcal > 0 ? Math.min(MAIN_MAX_SCALE, Math.max(1, Math.round((MAIN_MIN_KCAL / kcal) * 20) / 20)) : 1;
+    return kcal > 0 ? Math.min(MAIN_MAX_SCALE + growMax, Math.max(1, Math.round(((MAIN_MIN_KCAL + grow) / kcal) * 20) / 20)) : 1;
   }
   if (m.slot === 'breakfast' && r) {
     const kcal = r.facts.perServing.kcal;
     const max = r.mealTypes.includes('snack') ? BREAKFAST_PIECES_MAX_SCALE : BREAKFAST_MAX_SCALE;
-    return kcal > 0 ? Math.min(max, Math.max(1, Math.round((BREAKFAST_MIN_KCAL / kcal) * 20) / 20)) : 1;
+    return kcal > 0 ? Math.min(max + growMax, Math.max(1, Math.round(((BREAKFAST_MIN_KCAL + grow) / kcal) * 20) / 20)) : 1;
   }
   return 1;
 }
@@ -239,7 +252,7 @@ function cookingPlan(ctx: Context, meals: Meal[], sizes: number[]): { cookedFor:
 
 export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
   const { input } = ctx;
-  const sizes = meals.map((_, i) => mealSize(meals, i, (id) => ctx.recipes.get(id)));
+  const sizes = meals.map((_, i) => mealSize(meals, i, (id) => ctx.recipes.get(id), input.settings.energyTarget));
   const { cookedFor, eaters } = cookingPlan(ctx, meals, sizes);
 
   // ---------------------------------------------------------------- ingredients and cost
@@ -332,6 +345,7 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
       illustration: r.illustration,
       minutes: m.source === 'leftover' ? 5 : r.facts.totalMinutes,
       kcal: Math.round(r.facts.perServing.kcal * sizes[i]),
+      protein: Math.round(r.facts.perServing.protein * sizes[i]),
       cost: round2(share),
       leftover: m.source === 'leftover',
       portions: round1(ctx.portions),
@@ -363,11 +377,13 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
 
   const s = ctx.share;
   const T = input.settings.energyTarget * s;
+  const proteinTarget = input.settings.proteinTarget ?? DEFAULT_PROTEIN;
+  const P = proteinTarget * s;
   const weeks = days / 7;
   const hasMains = mains.length > 0;
   const checks: Check[] = [
     check('energy', 'Energy', perPersonDay.kcal, `${Math.round(T * 0.95)} to ${Math.round(T * 1.15)} kcal`, perPersonDay.kcal >= 0.95 * T && perPersonDay.kcal <= 1.15 * T),
-    check('protein', 'Protein', perPersonDay.protein, `at least ${Math.round(60 * s)} g`, perPersonDay.protein >= 60 * s),
+    check('protein', 'Protein', perPersonDay.protein, `at least ${Math.round(P)} g`, Math.round(perPersonDay.protein) >= Math.round(P)),
     check('fibre', 'Fibre', perPersonDay.fibre, `at least ${Math.round(25 * s)} g`, perPersonDay.fibre >= 25 * s),
     check('veg', 'Vegetables and fruit', perPersonDay.vegPortions, `at least ${round1(3 * s)} portions`, perPersonDay.vegPortions >= 3 * s),
     check('sugar', 'Added sugar', perPersonDay.addedSugar, `at most ${Math.round(30 * s)} g`, perPersonDay.addedSugar <= 30 * s),
@@ -393,7 +409,8 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
   // percent below 95 percent; more than 15 percent over costs 2.5 EUR a percent.
   b.energy =
     (eUnder > 0 ? eUnder * 80 + Math.max(0, eUnder - 0.05) * 300 : 0) + (eOver > 0.15 ? (eOver - 0.15) * 250 : 0);
-  b.protein = shortfall(perPersonDay.protein, 60 * s) * 25;
+  // A protein goal somebody chose (for training) counts about as much as energy.
+  b.protein = shortfall(perPersonDay.protein, P) * (proteinTarget > DEFAULT_PROTEIN ? 120 : 25);
   b.fibre = shortfall(perPersonDay.fibre, 25 * s) * 15;
   b.veg = shortfall(perPersonDay.vegPortions, 3 * s) * 20;
   b.sugar = excess(perPersonDay.addedSugar, 30 * s) * 10;

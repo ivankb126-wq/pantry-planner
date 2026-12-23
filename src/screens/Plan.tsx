@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { newPlan, restorePlan, saveLeftovers } from '../app/actions';
 import { INGREDIENTS, RECIPE_BY_ID, ingName } from '../app/catalog';
 import { saleIngredient } from '../app/costs';
+import { targetsPerAdult, weekText } from '../app/coach';
 import { photoFor, usePhotos } from '../app/photos';
 import { planProblem, planResult, todayIndex } from '../app/planning';
 import { prepFor, prepThawNotes } from '../app/prep';
@@ -193,6 +194,7 @@ function PlanBody({ d, data, result, onSwap, onStore, onNewPlan }: { d: AppData;
       <CheckChips checks={result.checks} />
       <WeekList d={d} result={result} t={t} sale={sale} />
       <NutritionCard checks={result.checks} />
+      <CoachCard d={d} result={result} />
       <LeftAtHome d={d} result={result} t={t} />
       <DealsCard data={data} />
       <SeasonCard />
@@ -628,6 +630,45 @@ function NutritionCard({ checks }: { checks: Check[] }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** The week for Rep Coach, for the person who trains (switched on in Settings). */
+function CoachCard({ d, result }: { d: AppData; result: PlanResult }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const trainee = d.settings.trainee;
+  const text = trainee ? weekText(d.plan!, result, d.settings) : '';
+  // A swapped meal or a new plan has to be copied again.
+  useEffect(() => setState('idle'), [text]);
+  if (!trainee) return null;
+  const { plate } = targetsPerAdult(d.settings);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState('copied');
+    } catch {
+      setState('failed');
+    }
+  };
+  return (
+    <section class="card" aria-label="Rep Coach">
+      <h2>Send this week to Rep Coach</h2>
+      <p class="sub">
+        {state === 'copied'
+          ? 'Copied. Now open Rep Coach, go to Meals from Pantry Planner and tap Paste my week.'
+          : `Your meals with their calories and protein, to tick off there. If you swap a meal later, send it again.`}
+        {plate > 1.02 && ` Your plate is about ${Math.round((plate - 1) * 100)}% bigger than an equal share.`}
+      </p>
+      <button class={`coach-btn wide ${state === 'copied' ? 'btn-ghost' : 'btn-teal-outline'}`} onClick={() => void copy()}>
+        {state === 'copied' ? 'Copy again' : 'Copy this week'}
+      </button>
+      {state === 'failed' && (
+        <>
+          <p class="fineprint">The phone did not allow copying. Select all the text below and copy it.</p>
+          <textarea class="paste-box" rows={4} readOnly aria-label="This week for Rep Coach" value={text} onFocus={(e) => (e.target as HTMLTextAreaElement).select()} />
+        </>
+      )}
     </section>
   );
 }

@@ -2920,3 +2920,20 @@ p.location-line {
 .get-out .done .amount {
   color: var(--muted);
 }
+
+/* Copy and paste with Rep Coach */
+.paste-box {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.2));
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.coach-btn {
+  margin-top: 12px;
+}

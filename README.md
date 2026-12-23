@@ -9,8 +9,8 @@ Status: **all milestones done** (price pipeline, 262 ingredients, 427 recipes,
 works offline and installs on the iPhone home screen, and the milestone 7
 extras: real deal check, seasonal produce, shopping mode, sharing the list,
 meal prep Sunday, reminders, weekly recap, "I don't have X" and barcode scan),
-plus soup to start and a side salad, stores near me, a week of favourites
-and a whole-week meal prep.
+plus soup to start and a side salad, stores near me, a week of favourites,
+a whole-week meal prep and the link with Rep Coach (the gym app).
 The week shows one day at a time with a Monday to Sunday strip, or as a whole.
 
 Open it: **https://ivankb126-wq.github.io/pantry-planner/**
@@ -78,6 +78,12 @@ half hours for Monday to Friday: up to three dishes cooked whole, the grains
 for every day and every vegetable that keeps chopped (each only for the days
 it keeps). What would not keep until its day goes in the freezer, and the
 plan says "move it to the fridge tonight" the evening before.
+Link with Rep Coach ([src/app/coach.ts](src/app/coach.ts)): "Training" in
+Settings gives one adult a higher calorie and protein goal, typed in or pasted
+from Rep Coach. Portions grow with it (above 2200 kcal), and the plan page gets
+"Copy this week", which Rep Coach reads with "Paste my week". The apps swap text
+because iPhone keeps each Home Screen app's data apart. The build also publishes
+`meals.json` (every recipe's calories and protein), which Rep Coach reads.
 Stores near me: the store picker's "Find stores near me" asks the phone where
 it is (rounded to about 100 m, kept on the phone only) and lists the nearest
 stores of every chain with their distance. Store positions come from

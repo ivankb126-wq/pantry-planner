@@ -12,6 +12,7 @@ import { InstallSteps, isInstalled } from './Install';
 import { storeSummary } from './Plan';
 import { setAllPhotos } from '../app/photos';
 import { saveBackup } from '../app/backup';
+import { parseTargets, TRAINEE_KCAL, TRAINEE_PROTEIN } from '../app/coach';
 
 function set(p: Partial<Settings>) {
   update((x) => {
@@ -165,7 +166,7 @@ export function SettingsScreen({ section }: { section?: string }) {
         <Row href="#/settings/meals" label="Meals" value={meals} />
         <Row href="#/settings/diet" label="Diet and dislikes" value={s.dislikes.length ? `${diet}, ${s.dislikes.length} dislikes` : diet} />
         <Row href="#/settings/extras" label="Soup and salad" value={soupSaladSummary(s)} />
-        <Stepper label="Energy per adult a day" value={s.energyTarget} min={1600} max={3200} step={100} onChange={(v) => set({ energyTarget: v })} format={(v) => `${v} kcal`} />
+        {!(s.trainee && s.adults === 1) && <Stepper label={s.trainee ? 'Energy for the other adults' : 'Energy per adult a day'} value={s.energyTarget} min={1600} max={3200} step={100} onChange={(v) => set({ energyTarget: v })} format={(v) => `${v} kcal`} />}
         <Stepper label="Weekday cooking time" value={s.weekdayMaxMinutes} min={15} max={120} step={5} onChange={(v) => set({ weekdayMaxMinutes: v })} format={(v) => `${v} min`} />
         <Toggle label="A new dish every week" hint="One recipe you have never cooked." checked={s.newDishEachWeek} onChange={(v) => set({ newDishEachWeek: v })} />
         <Toggle label="Cook once, eat twice" hint="Lunch can be the last dinner's leftovers. A big pot like sarma or grah lasts two lunches." checked={s.cookOnceEatTwice} onChange={(v) => set({ cookOnceEatTwice: v })} />
@@ -185,6 +186,8 @@ export function SettingsScreen({ section }: { section?: string }) {
           />
         )}
       </Group>
+
+      <TrainingGroup s={s} />
 
       <Group title="Reminders">
         <p class="group-note">Shown at the top of your plan when you open the app. Tap Done to hide one for the day.</p>
@@ -212,6 +215,72 @@ export function SettingsScreen({ section }: { section?: string }) {
         </div>
       </Group>
     </Screen>
+  );
+}
+
+/** Eat for training: one adult's calorie and protein goal, typed here or pasted from Rep Coach. */
+function TrainingGroup({ s }: { s: Settings }) {
+  const [toast, setToast] = useToast<string>();
+  const [typing, setTyping] = useState(false);
+  const [text, setText] = useState('');
+  const t = s.trainee;
+
+  const use = (pasted: string): boolean => {
+    const found = parseTargets(pasted);
+    if (!found) return false;
+    set({ trainee: found });
+    setToast(`Set to ${found.kcal} kcal and ${found.protein} g protein. Make a new plan to use it.`);
+    return true;
+  };
+  const paste = async () => {
+    try {
+      if (use(await navigator.clipboard.readText())) return;
+      setToast('That is not from Rep Coach. There, open Meals from Pantry Planner and tap Copy my targets.');
+    } catch {
+      // Not allowed to read the clipboard: paste by hand instead.
+      setText('');
+      setTyping(true);
+    }
+  };
+
+  return (
+    <>
+      <Group title="Training">
+        <p class="group-note">
+          {s.adults > 1
+            ? 'For one of you who trains to gain muscle. The food is cooked for everyone together, and that person takes a bigger plate.'
+            : 'For training to gain muscle: bigger portions and meals with more protein.'}
+        </p>
+        <Toggle label="Eat for training" checked={t !== null} onChange={(v) => set({ trainee: v ? { kcal: 2800, protein: 120 } : null })} />
+        {t && (
+          <>
+            <Stepper label="Energy a day" value={t.kcal} {...TRAINEE_KCAL} step={100} onChange={(v) => set({ trainee: { ...t, kcal: v } })} format={(v) => `${v} kcal`} />
+            <Stepper label="Protein a day" value={t.protein} {...TRAINEE_PROTEIN} step={5} onChange={(v) => set({ trainee: { ...t, protein: v } })} format={(v) => `${v} g`} />
+          </>
+        )}
+        <div class="list-row buttons">
+          <button class="btn-ghost grow" onClick={() => void paste()}>
+            Paste targets from Rep Coach
+          </button>
+        </div>
+      </Group>
+      {typing && (
+        <Sheet title="Paste your targets" sub="Press and hold in the box, then tap Paste." onClose={() => setTyping(false)}>
+          <textarea class="paste-box" rows={4} aria-label="Text copied in Rep Coach" value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
+          <button
+            class="btn-primary wide"
+            disabled={!text.trim()}
+            onClick={() => {
+              if (use(text)) setTyping(false);
+              else setToast('That is not from Rep Coach.');
+            }}
+          >
+            Use these
+          </button>
+        </Sheet>
+      )}
+      {toast && <Toast>{toast}</Toast>}
+    </>
   );
 }
 

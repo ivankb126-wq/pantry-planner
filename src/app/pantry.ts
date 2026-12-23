@@ -2,6 +2,7 @@
 // fresh food has a use-by date, and staples that run low are suggested for
 // the next shopping list. Pure functions, so they are easy to test.
 
+import { targetsPerAdult } from './coach';
 import { daysBetween, formatAmount } from '../lib/format';
 import { toIngredientUnit } from '../lib/nutrition';
 import { type MealSubs, applySubs } from '../lib/substitutes';
@@ -37,7 +38,7 @@ export function cookNeeds(r: PlannerRecipe, portions: number, subs?: MealSubs): 
 /** Portions a planned meal is cooked for: its eaters plus later leftover meals. */
 export function mealPortions(plan: SavedPlan, index: number, s: Settings): number {
   // A soup served as a starter is half a bowl, a main after soup a little smaller.
-  const size = (k: number) => mealSize(plan.meals, k, (id) => RECIPE_BY_ID.get(id));
+  const size = (k: number) => mealSize(plan.meals, k, (id) => RECIPE_BY_ID.get(id), targetsPerAdult(s).energy);
   let total = size(index);
   plan.meals.forEach((m, k) => {
     if (m.source === 'leftover' && m.from === index) total += size(k);

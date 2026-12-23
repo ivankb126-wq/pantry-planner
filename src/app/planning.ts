@@ -7,6 +7,7 @@ import { CHILD_PORTION, addDays } from '../planner/evaluate';
 import { generatePlan, scorePlan, swapMeal, swapOptions } from '../planner/planner';
 import type { PantryItem, PlanInput, PlanResult, PlannerRecipe } from '../planner/types';
 import { INGREDIENTS, RECIPES } from './catalog';
+import { targetsPerAdult } from './coach';
 import type { PriceData } from './prices';
 import { type AppData, type PantryEntry, type SavedPlan, type Settings, settingsKey } from './state';
 
@@ -39,6 +40,7 @@ export function planInput(
 ): PlanInput {
   const s = d.settings;
   const today = zagrebToday();
+  const target = targetsPerAdult(s);
   return {
     recipes: RECIPES,
     ingredients: INGREDIENTS,
@@ -67,7 +69,8 @@ export function planInput(
       mealPrepBig: s.mealPrepBig,
       soup: s.soup,
       salad: s.salad,
-      energyTarget: s.energyTarget,
+      energyTarget: target.energy,
+      proteinTarget: target.protein,
       weekdayMaxMinutes: s.weekdayMaxMinutes,
       favourites,
     },

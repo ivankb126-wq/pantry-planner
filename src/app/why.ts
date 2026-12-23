@@ -3,6 +3,7 @@
 
 import { monthOf, seasonalIngredients } from '../lib/seasons';
 import { mealSize } from '../planner/evaluate';
+import { targetsPerAdult } from './coach';
 import type { PlanResult } from '../planner/types';
 import { INGREDIENTS, RECIPE_BY_ID, ingName } from './catalog';
 import type { AppData } from './state';
@@ -103,8 +104,9 @@ export function whyWeek(d: AppData, result: PlanResult): Reason[] {
     .sort((a, b) => b[1].size - a[1].size);
   if (shared.length) out.push({ icon: 'packs', title: 'Packs that get used up', text: `The same food goes into several dishes: ${listText(shared.map(([id, set]) => `${food(id)} (${set.size})`))}.` });
 
-  const bigger = mains.filter(({ i }) => mealSize(result.meals, i, (id) => RECIPE_BY_ID.get(id)) > 1.02).length;
-  if (bigger) out.push({ icon: 'plate', title: 'Nobody leaves hungry', text: `${bigger === 1 ? 'One lighter dish gets' : `${bigger} lighter dishes get`} a bigger portion.` });
+  const bigger = mains.filter(({ i }) => mealSize(result.meals, i, (id) => RECIPE_BY_ID.get(id), targetsPerAdult(d.settings).energy) > 1.02).length;
+  if (d.settings.trainee) out.push({ icon: 'plate', title: 'Food for training', text: `Meals with more protein${bigger ? `, and a bigger portion of ${bigger === 1 ? 'one dish' : `${bigger} dishes`}` : ''}.` });
+  else if (bigger) out.push({ icon: 'plate', title: 'Nobody leaves hungry', text: `${bigger === 1 ? 'One lighter dish gets' : `${bigger} lighter dishes get`} a bigger portion.` });
 
   const low = result.checks.filter((c) => !c.ok).map((c) => c.label.toLowerCase());
   out.push({

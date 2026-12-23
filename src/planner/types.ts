@@ -42,6 +42,8 @@ export interface PlanSettings {
   cookOnceEatTwice: boolean;
   newDishEachWeek: boolean;
   energyTarget: number; // kcal per adult per day
+  /** g of protein per adult per day (60 when not set; more for someone who trains). */
+  proteinTarget?: number;
   weekdayMaxMinutes: number;
   /** Prefer one Croatian main (sarma, grah, pašticada...) each weekend, within the budget. */
   weekendClassic?: boolean;
@@ -114,6 +116,7 @@ export interface MealView {
   illustration: string;
   minutes: number;
   kcal: number;
+  protein: number; // g, one adult's portion like kcal
   cost: number; // value of the ingredients this meal uses
   leftover: boolean;
   portions: number;
