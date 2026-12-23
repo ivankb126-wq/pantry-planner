@@ -1,0 +1,456 @@
+[
+  {
+    "id": "sweet-sour-tofu", "title": "Sweet and sour tofu",
+    "description": "Golden tofu with pepper, onion and pineapple in a sticky sweet and sour sauce, over rice. Inspired by BBC Good Food.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "chinese", "family": "rice", "servings": 4, "prepMinutes": 10, "cookMinutes": 20,
+    "difficulty": "easy", "mainProtein": "tofu",
+    "ingredients": [
+      { "id": "tofu", "quantity": 400, "unit": "g", "note": "firm" }, { "id": "rice", "quantity": 300, "unit": "g" },
+      { "id": "onion", "quantity": 2, "unit": "piece" }, { "id": "bell-pepper", "quantity": 2, "unit": "piece" },
+      { "id": "garlic", "quantity": 10, "unit": "g" }, { "id": "pineapple", "quantity": 400, "unit": "g", "note": "fresh or canned chunks" },
+      { "id": "cornstarch", "quantity": 2, "unit": "tbsp" }, { "id": "ketchup", "quantity": 60, "unit": "g" },
+      { "id": "vinegar", "quantity": 3, "unit": "tbsp" }, { "id": "soy-sauce", "quantity": 2, "unit": "tbsp" },
+      { "id": "sunflower-oil", "quantity": 4, "unit": "tbsp" }, { "id": "sesame", "quantity": 1, "unit": "tbsp" }
+    ],
+    "steps": [
+      "Put the rice on to cook. Cut the onions into wedges, the peppers into chunks and slice the garlic.",
+      { "text": "Pat the tofu dry, cut it into 2 cm cubes and toss them in the cornflour.", "tip": "Dry tofu and a thin coat of cornflour are what make it crisp." },
+      { "text": "Heat half the oil in a large frying pan on medium-high. Fry the tofu for about 6 minutes, turning, until golden on all sides. Lift it out.", "tip": "Leave it alone for the first 2 minutes, so it lets go of the pan by itself." },
+      "Add the rest of the oil and fry the onions, peppers and garlic on high for 5 minutes, until they start to soften but still have some bite.",
+      { "text": "Stir in the pineapple, ketchup, vinegar, soy sauce and {200 ml} water. Let it bubble for 2 minutes until it turns glossy.", "tip": "Taste it. More vinegar makes it sharper, a little sugar makes it rounder." },
+      "Turn the tofu through the sauce and serve at once over the rice, with sesame seeds on top."
+    ],
+    "tags": ["vegan", "vegetarian", "quick"], "keepsDays": 2, "equipment": ["large frying pan", "pot"], "illustration": "🍍"
+  },
+  {
+    "id": "steamed-egg-prawns-tofu", "title": "Silky steamed eggs with prawns and tofu",
+    "description": "A soft, savoury Chinese egg custard steamed over tofu, with prawns on top. Light, gentle and lovely with rice. Inspired by The Woks of Life.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "chinese", "family": "eggs", "servings": 2, "prepMinutes": 20, "cookMinutes": 20,
+    "difficulty": "medium", "mainProtein": "seafood",
+    "ingredients": [
+      { "id": "tofu", "quantity": 225, "unit": "g", "note": "silken if you can find it" }, { "id": "shrimp", "quantity": 200, "unit": "g", "note": "peeled" },
+      { "id": "eggs", "quantity": 2, "unit": "piece" }, { "id": "stock-cubes", "quantity": 2, "unit": "g" },
+      { "id": "soy-sauce", "quantity": 0.5, "unit": "tbsp" }, { "id": "spring-onion", "quantity": 15, "unit": "g" },
+      { "id": "salt", "quantity": 0.25, "unit": "tsp" }, { "id": "black-pepper", "quantity": 1, "unit": "pinch" },
+      { "id": "rice", "quantity": 150, "unit": "g" }
+    ],
+    "steps": [
+      "Put the rice on to cook. Dissolve the stock cube in {220 ml} warm water and let it cool.",
+      "Cut the tofu into 2 cm cubes, spread them in a wide shallow heatproof dish and leave for 15 minutes. Pour away the water that comes out. Season the prawns with the pepper.",
+      { "text": "Beat the eggs with the salt for 1 minute, then mix in the cool stock. Pour through a sieve over the tofu.", "tip": "About twice as much stock as egg gives the silky texture. The sieve takes out the bubbles." },
+      { "text": "Set the dish on a rack over simmering water in a wide pot, cover and steam on medium-low for 15 minutes.", "tip": "No rack? An upturned small bowl works. The water should not touch the dish, and hard boiling makes the egg spongy." },
+      { "text": "Lay the prawns on top, cover and steam for 3 to 4 minutes more.", "tip": "Done when the prawns are pink all through and the custard wobbles like jelly." },
+      "Spoon the soy sauce over, scatter with sliced spring onion and eat with the rice."
+    ],
+    "tags": ["high-protein", "light"], "keepsDays": 1, "equipment": ["wide pot with a lid", "small pot", "shallow heatproof dish", "sieve"], "illustration": "🥚"
+  },
+  {
+    "id": "bbq-pork-mince-bowls", "title": "Sticky Chinese BBQ pork mince bowls",
+    "description": "Minced pork fried until sticky in a sweet hoisin sauce, over rice with crunchy cucumber and carrot. Inspired by RecipeTin Eats.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "chinese", "family": "rice", "servings": 4, "prepMinutes": 10, "cookMinutes": 20,
+    "difficulty": "easy", "mainProtein": "pork",
+    "ingredients": [
+      { "id": "pork-mince", "quantity": 500, "unit": "g" }, { "id": "rice", "quantity": 300, "unit": "g" },
+      { "id": "onion", "quantity": 0.5, "unit": "piece" }, { "id": "garlic", "quantity": 10, "unit": "g" },
+      { "id": "hoisin-sauce", "quantity": 3, "unit": "tbsp", "note": "hoisin" }, { "id": "soy-sauce", "quantity": 1, "unit": "tbsp" },
+      { "id": "sugar", "quantity": 1, "unit": "tbsp" }, { "id": "cinnamon", "quantity": 0.25, "unit": "tsp" },
+      { "id": "ground-ginger", "quantity": 0.25, "unit": "tsp" }, { "id": "cloves", "quantity": 1, "unit": "pinch", "note": "ground" },
+      { "id": "sunflower-oil", "quantity": 1, "unit": "tbsp" }, { "id": "cucumber", "quantity": 1, "unit": "piece" },
+      { "id": "carrot", "quantity": 2, "unit": "piece" }, { "id": "spring-onion", "quantity": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Put the rice on to cook. Slice the cucumber, grate the carrots and chop the onion and garlic finely.",
+      { "text": "Stir the hoisin, soy sauce, sugar, cinnamon, ginger and cloves together in a cup.", "tip": "The three spices stand in for five-spice powder. If you have that, use {0.75 tsp} of it instead." },
+      "Heat the oil in a large frying pan on high and fry the onion and garlic for 1 to 2 minutes.",
+      "Add the pork and fry for 5 minutes, breaking it up, until there is no pink left.",
+      { "text": "Pour in the sauce and keep frying on high for 3 minutes, until the liquid is gone and the meat is dark and sticky.", "tip": "High heat matters here: the edges should catch a little and turn crisp." },
+      "Serve over the rice with the cucumber, carrot and sliced spring onion."
+    ],
+    "tags": ["quick", "kid-friendly", "high-protein"], "keepsDays": 3, "equipment": ["large frying pan", "pot"], "illustration": "🍚"
+  },
+  {
+    "id": "smoky-hake-broccoli-orzo", "title": "Smoky hake, broccoli and orzo bake",
+    "description": "White fish baked on smoky, paprika-red orzo with broccoli and peas, with a cool herb yogurt. One pan, very little washing up. Inspired by BBC Good Food.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "mediterranean", "family": "oven", "servings": 4, "prepMinutes": 10, "cookMinutes": 30,
+    "difficulty": "easy", "mainProtein": "fish",
+    "ingredients": [
+      { "id": "hake", "quantity": 600, "unit": "g", "note": "thawed if frozen" }, { "id": "pasta", "quantity": 300, "unit": "g", "note": "orzo or other tiny pasta" },
+      { "id": "broccoli", "quantity": 500, "unit": "g" }, { "id": "peas", "quantity": 150, "unit": "g" },
+      { "id": "onion", "quantity": 2, "unit": "piece" }, { "id": "paprika-powder", "quantity": 2, "unit": "tsp", "note": "smoked if you have it" },
+      { "id": "chili-flakes", "quantity": 0.25, "unit": "tsp" }, { "id": "stock-cubes", "quantity": 8, "unit": "g" },
+      { "id": "olive-oil", "quantity": 2, "unit": "tbsp" }, { "id": "greek-yogurt", "quantity": 150, "unit": "g" },
+      { "id": "dill", "quantity": 1, "unit": "tsp" }, { "id": "parsley", "quantity": 15, "unit": "g" },
+      { "id": "salt", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      "Heat the oven to 200 C. Dissolve the stock cubes in {800 ml} hot water. Cut the broccoli into small florets.",
+      "Warm most of the oil in a wide ovenproof pan and fry the chopped onions for 5 minutes until soft. Stir in the paprika and chili.",
+      { "text": "Add the orzo, broccoli and hot stock, bring to a simmer and put in the oven for 10 minutes.", "tip": "No ovenproof pan? Tip everything into a baking dish once the stock is hot." },
+      { "text": "Stir in the peas. Pat the fish dry, salt it lightly and lay it on top with the last of the oil. Bake for 10 to 12 minutes more.", "tip": "Done when the fish flakes easily and the orzo is soft. Add a splash of hot water if it looks dry." },
+      "Mix the yogurt with the dill and chopped parsley and spoon it over at the table."
+    ],
+    "tags": ["high-protein", "one-pot"], "keepsDays": 1, "equipment": ["wide ovenproof pan"], "illustration": "🐟"
+  },
+  {
+    "id": "creamy-chickpea-tomato-soup", "title": "Creamy chickpea and tomato soup",
+    "description": "A thick tomato soup made creamy with blended chickpeas instead of cream. Nearly all of it comes from the cupboard. Inspired by Serious Eats.",
+    "mealTypes": ["lunch", "dinner", "starter"], "cuisine": "mediterranean", "family": "soup", "servings": 4, "prepMinutes": 5, "cookMinutes": 25,
+    "difficulty": "easy", "mainProtein": "legumes",
+    "ingredients": [
+      { "id": "canned-tomatoes", "quantity": 800, "unit": "g", "note": "2 cans" }, { "id": "chickpeas", "quantity": 800, "unit": "g", "note": "2 cans" },
+      { "id": "onion", "quantity": 1, "unit": "piece" }, { "id": "garlic", "quantity": 10, "unit": "g" },
+      { "id": "olive-oil", "quantity": 2, "unit": "tbsp" }, { "id": "oregano", "quantity": 1, "unit": "tsp" },
+      { "id": "chili-flakes", "quantity": 0.25, "unit": "tsp" }, { "id": "stock-cubes", "quantity": 5, "unit": "g" },
+      { "id": "parmesan", "quantity": 60, "unit": "g" }, { "id": "parsley", "quantity": 10, "unit": "g" },
+      { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }, { "id": "bread", "quantity": 240, "unit": "g" }
+    ],
+    "steps": [
+      "Warm the oil in a pot on medium and cook the sliced onion for 5 minutes until soft. Add the garlic, oregano and chili and stir for 1 minute.",
+      { "text": "Drain and rinse the chickpeas. Keep a handful back and put the rest in the pot with the tomatoes, stock cube and {500 ml} water.", "tip": "The handful you keep goes on top at the end, for something to bite on." },
+      "Bring to a boil, then simmer for 15 minutes.",
+      { "text": "Take the pot off the heat and blend until smooth.", "tip": "Blend for a full minute or two: that is what makes it creamy. If the tomatoes taste sharp, add a pinch of sugar." },
+      "Serve with the chickpeas you kept, grated parmesan, parsley, pepper and the bread."
+    ],
+    "tags": ["vegetarian", "quick", "freezer-friendly", "comfort"], "keepsDays": 4, "equipment": ["pot", "stick blender"], "illustration": "🍅"
+  },
+  {
+    "id": "chicken-bean-cassoulet", "title": "Chicken and white bean cassoulet",
+    "description": "Chicken baked on white beans with bacon, carrots and herbs under crisp golden crumbs. An easier take on the French classic. Inspired by RecipeTin Eats.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "mediterranean", "family": "stew", "ahead": "soak the beans", "servings": 6, "prepMinutes": 25, "cookMinutes": 115,
+    "difficulty": "medium", "mainProtein": "chicken",
+    "ingredients": [
+      { "id": "white-beans", "quantity": 350, "unit": "g", "note": "dried" }, { "id": "chicken-legs", "quantity": 1200, "unit": "g", "note": "thighs if possible" },
+      { "id": "bacon", "quantity": 150, "unit": "g" }, { "id": "onion", "quantity": 2, "unit": "piece" },
+      { "id": "carrot", "quantity": 2, "unit": "piece" }, { "id": "garlic", "quantity": 10, "unit": "g" },
+      { "id": "tomato-paste", "quantity": 20, "unit": "g" }, { "id": "white-wine", "quantity": 60, "unit": "ml" },
+      { "id": "stock-cubes", "quantity": 5, "unit": "g" }, { "id": "thyme", "quantity": 0.5, "unit": "tsp" },
+      { "id": "rosemary", "quantity": 1, "unit": "tsp" }, { "id": "bay-leaves", "quantity": 0.5, "unit": "g" },
+      { "id": "tomato", "quantity": 200, "unit": "g", "note": "cherry tomatoes if you have them" }, { "id": "breadcrumbs", "quantity": 50, "unit": "g" },
+      { "id": "parsley", "quantity": 10, "unit": "g" }, { "id": "olive-oil", "quantity": 3, "unit": "tbsp" },
+      { "id": "salt", "quantity": 1, "unit": "tsp" }, { "id": "black-pepper", "quantity": 0.5, "unit": "tsp" }
+    ],
+    "steps": [
+      "The night before, cover the beans with plenty of cold water and leave them to soak.",
+      { "text": "Drain the beans, cover with fresh water and boil hard for 10 minutes, then simmer for about 50 minutes until soft. Drain.", "tip": "Short of time? Three cans of white beans, drained, save you the soaking and the boiling." },
+      "Heat the oven to 200 C. Fry the diced bacon in {1 tbsp} of the oil in a wide ovenproof pot until golden, then lift it out.",
+      { "text": "Season the chicken with the salt and pepper and brown it in the bacon fat for 8 minutes, mostly skin side down. Lift it out.", "tip": "It does not need to cook through yet, only to get a good colour." },
+      "Fry the chopped onions, carrots and garlic in the same fat for 5 minutes. Stir in the tomato paste, thyme, rosemary and bay leaves, then the wine, and scrape the bottom of the pot.",
+      "Add the beans, bacon, stock cube and {350 ml} water and bring to a simmer. Sit the chicken on top, skin side up, and scatter the tomatoes around.",
+      { "text": "Bake uncovered for 35 minutes. Mix the breadcrumbs with the parsley and the rest of the oil, sprinkle over the beans and bake for 10 minutes more.", "tip": "Done when the juices by the bone run clear and the crumbs are golden." }
+    ],
+    "tags": ["comfort", "high-protein", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["wide ovenproof pot", "pot"], "illustration": "🍗"
+  },
+  {
+    "id": "egyptian-beef-potatoes", "title": "Tagen lahma (Egyptian baked beef and potatoes)",
+    "description": "Beef and potatoes baked slowly in tomato sauce with cumin, coriander and a little cinnamon. A weekend dish that looks after itself. Inspired by Serious Eats.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "middle-eastern", "family": "oven", "servings": 6, "prepMinutes": 25, "cookMinutes": 150,
+    "difficulty": "easy", "mainProtein": "beef",
+    "ingredients": [
+      { "id": "beef", "quantity": 1000, "unit": "g", "note": "stewing beef" }, { "id": "potato", "quantity": 900, "unit": "g" },
+      { "id": "onion", "quantity": 2, "unit": "piece" }, { "id": "garlic", "quantity": 15, "unit": "g" },
+      { "id": "tomato-paste", "quantity": 30, "unit": "g" }, { "id": "passata", "quantity": 500, "unit": "g" },
+      { "id": "cumin", "quantity": 1, "unit": "tsp" }, { "id": "coriander-ground", "quantity": 1, "unit": "tsp" },
+      { "id": "cinnamon", "quantity": 0.5, "unit": "tsp" }, { "id": "nutmeg", "quantity": 0.25, "unit": "tsp" },
+      { "id": "bay-leaves", "quantity": 0.5, "unit": "g" }, { "id": "butter", "quantity": 20, "unit": "g" },
+      { "id": "olive-oil", "quantity": 2, "unit": "tbsp" }, { "id": "salt", "quantity": 1.5, "unit": "tsp" },
+      { "id": "black-pepper", "quantity": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      { "text": "Cut the beef into 3 cm cubes and pat dry. Brown it in the oil in a heavy ovenproof pot on high, in two batches, about 5 minutes each. Lift it out.", "tip": "Crowded meat steams instead of browning, so give it room." },
+      "Turn the heat to medium, add the butter and the chopped onions and cook for 8 minutes until soft and golden.",
+      "Stir in the garlic, tomato paste, cumin, coriander, cinnamon, nutmeg and pepper for 1 minute, until it smells good.",
+      "Return the beef with the passata, bay leaves, salt and {500 ml} water. Cover and simmer gently for 1 hour.",
+      { "text": "Heat the oven to 180 C. Stir in the potatoes, cut into 3 cm chunks, cover and bake for 45 minutes.", "tip": "The sauce should come almost to the top of the potatoes. Add a little water if it does not." },
+      { "text": "Uncover and bake for 20 minutes more.", "tip": "Done when the beef falls apart with a fork and the top has browned a little. Let it stand for 10 minutes before serving." }
+    ],
+    "tags": ["comfort", "high-protein", "freezer-friendly", "cook-once-eat-twice"], "keepsDays": 4, "equipment": ["heavy ovenproof pot"], "illustration": "🥔"
+  },
+  {
+    "id": "fennel-orange-salad", "title": "Fennel and orange salad",
+    "description": "Paper-thin fennel with juicy orange, a little red onion and olives. Fresh and crisp, right when both are in season. Inspired by The Woks of Life.",
+    "mealTypes": ["side"], "cuisine": "mediterranean", "family": "salad", "servings": 6, "prepMinutes": 20, "cookMinutes": 0,
+    "difficulty": "easy", "mainProtein": "none",
+    "ingredients": [
+      { "id": "fennel", "quantity": 2, "unit": "piece" }, { "id": "orange", "quantity": 3, "unit": "piece" },
+      { "id": "onion", "quantity": 0.5, "unit": "piece", "note": "red if possible" }, { "id": "olives", "quantity": 60, "unit": "g", "note": "green" },
+      { "id": "lemon", "quantity": 1, "unit": "piece" }, { "id": "olive-oil", "quantity": 4, "unit": "tbsp" },
+      { "id": "parsley", "quantity": 10, "unit": "g" }, { "id": "salt", "quantity": 0.5, "unit": "tsp" },
+      { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      { "text": "Quarter the fennel, cut out the hard core and slice it as thin as you can. Chop a few of the green fronds.", "tip": "A mandoline or the slicing side of a box grater makes this quick. Mind your fingers." },
+      { "text": "Cut the peel and white pith off the oranges with a knife, then cut out the segments over a bowl to catch the juice.", "tip": "In a hurry, just slice the peeled oranges into thin rounds." },
+      "Slice the onion very thinly and halve the olives.",
+      { "text": "Toss everything with the orange juice, lemon juice, oil, parsley, salt and pepper.", "tip": "Half an hour in the fridge softens the fennel and brings the flavours together, but it is good straight away too." }
+    ],
+    "tags": ["vegan", "vegetarian", "light", "no-cook", "quick"], "keepsDays": 1, "equipment": ["sharp knife", "large bowl"], "illustration": "🍊"
+  },
+  {
+    "id": "smashed-brussels-sprouts", "title": "Crispy smashed Brussels sprouts",
+    "description": "Sprouts boiled soft, pressed flat and roasted until the edges go brown and crisp. Even people who dislike sprouts tend to like these. Inspired by Serious Eats.",
+    "mealTypes": ["side"], "cuisine": "everyday", "family": "oven", "servings": 4, "prepMinutes": 15, "cookMinutes": 40,
+    "difficulty": "easy", "mainProtein": "none",
+    "ingredients": [
+      { "id": "brussels-sprouts", "quantity": 500, "unit": "g" }, { "id": "olive-oil", "quantity": 4, "unit": "tbsp" },
+      { "id": "salt", "quantity": 1, "unit": "tsp" }, { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      "Heat the oven to 220 C. Trim the ends of the sprouts and pull off any loose leaves.",
+      { "text": "Boil the sprouts in water with most of the salt for about 10 minutes.", "tip": "Done when a knife goes into the middle easily. If they are still hard, they break instead of flattening." },
+      { "text": "Drain well and leave to steam dry for 5 minutes. Spread half the oil on a baking tray, set the sprouts on it and press each one flat with the bottom of a glass.", "tip": "Dry sprouts crisp up, wet ones go soggy." },
+      { "text": "Drizzle with the rest of the oil, sprinkle with the last of the salt and the pepper and roast for 25 minutes.", "tip": "Do not turn them: the side on the tray gets the crispest. A squeeze of lemon at the end is very good." }
+    ],
+    "tags": ["vegan", "vegetarian", "light"], "keepsDays": 1, "equipment": ["pot", "large baking tray"], "illustration": "🥬"
+  },
+  {
+    "id": "parmesan-parsnips", "title": "Crunchy parmesan parsnips",
+    "description": "Parsnip sticks roasted in a crust of parmesan and polenta, sweet inside and crunchy outside. Inspired by BBC Good Food.",
+    "mealTypes": ["side"], "cuisine": "everyday", "family": "oven", "servings": 4, "prepMinutes": 15, "cookMinutes": 40,
+    "difficulty": "easy", "mainProtein": "none",
+    "ingredients": [
+      { "id": "parsnip", "quantity": 500, "unit": "g", "note": "parsnip (pastrnjak), not parsley root" }, { "id": "olive-oil", "quantity": 2, "unit": "tbsp" },
+      { "id": "polenta", "quantity": 25, "unit": "g" }, { "id": "parmesan", "quantity": 30, "unit": "g" },
+      { "id": "thyme", "quantity": 0.5, "unit": "tsp" }, { "id": "salt", "quantity": 0.5, "unit": "tsp" },
+      { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      "Heat the oven to 200 C. Peel the parsnips and cut them into thick sticks.",
+      { "text": "Boil them in salted water for 8 to 10 minutes until just soft, then drain and leave to steam dry for 5 minutes.", "tip": "A slightly rough surface is good: it gives the coating something to hold." },
+      { "text": "Put the oil on a baking tray and heat it in the oven for 5 minutes.", "tip": "The hot oil starts the crust at once, so nothing sticks." },
+      "Mix the polenta, grated parmesan, thyme and pepper in a bowl and toss the parsnips in it.",
+      { "text": "Tip them carefully onto the hot tray in one layer and roast for 25 to 30 minutes, turning once.", "tip": "Done when they are golden and crisp at the edges." }
+    ],
+    "tags": ["vegetarian"], "keepsDays": 2, "equipment": ["pot", "large baking tray"], "illustration": "🧀"
+  },
+  {
+    "id": "black-beans-rice", "title": "One-pan black beans and rice",
+    "description": "Rice cooked with pepper, onion and cumin, with black beans stirred through and cheese and sour cream on top. Inspired by Budget Bytes.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "mexican", "family": "rice", "servings": 4, "prepMinutes": 10, "cookMinutes": 30,
+    "difficulty": "easy", "mainProtein": "legumes",
+    "ingredients": [
+      { "id": "black-beans", "quantity": 800, "unit": "g", "note": "2 cans, or red kidney beans" }, { "id": "rice", "quantity": 250, "unit": "g" },
+      { "id": "onion", "quantity": 1, "unit": "piece" }, { "id": "bell-pepper", "quantity": 1, "unit": "piece" },
+      { "id": "garlic", "quantity": 10, "unit": "g" }, { "id": "cumin", "quantity": 2, "unit": "tsp" },
+      { "id": "chili-flakes", "quantity": 1, "unit": "pinch" }, { "id": "stock-cubes", "quantity": 6, "unit": "g" },
+      { "id": "olive-oil", "quantity": 2, "unit": "tbsp" }, { "id": "cheddar", "quantity": 80, "unit": "g" },
+      { "id": "sour-cream", "quantity": 120, "unit": "g" }, { "id": "parsley", "quantity": 10, "unit": "g" },
+      { "id": "black-pepper", "quantity": 0.5, "unit": "tsp" }
+    ],
+    "steps": [
+      "Dice the onion and pepper finely. Fry them in the oil in a wide pan with a lid on medium for 5 minutes, with the cumin, chili and pepper.",
+      "Add the garlic and the dry rice and stir for 1 minute.",
+      { "text": "Add the stock cube and {600 ml} water, bring to a boil, then cover and cook on low for 15 minutes.", "tip": "Keep the lid on and do not stir. The steam does the work." },
+      { "text": "Fluff the rice with a fork and fold in the drained, rinsed beans. Cover again and leave off the heat for 5 to 8 minutes.", "tip": "This warms the beans without turning them to mush." },
+      "Serve with grated cheddar, sour cream and chopped parsley."
+    ],
+    "tags": ["vegetarian", "one-pot"], "keepsDays": 3, "equipment": ["wide pan with a lid"], "illustration": "🫘"
+  },
+  {
+    "id": "latkes", "title": "Latkes (crispy potato pancakes) with apple sauce",
+    "description": "Grated potato and onion fried until lacy and crisp, with sour cream and a quick apple sauce. A Hanukkah classic made from very little. Inspired by Budget Bytes.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "everyday", "family": "pancakes", "servings": 4, "prepMinutes": 30, "cookMinutes": 30,
+    "difficulty": "medium", "mainProtein": "eggs",
+    "ingredients": [
+      { "id": "potato", "quantity": 1000, "unit": "g" }, { "id": "onion", "quantity": 1, "unit": "piece" },
+      { "id": "eggs", "quantity": 3, "unit": "piece" }, { "id": "flour", "quantity": 60, "unit": "g" },
+      { "id": "baking-powder", "quantity": 1, "unit": "tsp" }, { "id": "salt", "quantity": 1, "unit": "tsp" },
+      { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }, { "id": "sunflower-oil", "quantity": 120, "unit": "ml" },
+      { "id": "apple", "quantity": 2, "unit": "piece" }, { "id": "sour-cream", "quantity": 200, "unit": "g" }
+    ],
+    "steps": [
+      "Peel and dice the apples. Simmer with {3 tbsp} water in a covered small pot for 10 minutes, then mash with a fork.",
+      "Grate the peeled potatoes and the onion on the coarse side of a grater into a clean kitchen towel.",
+      { "text": "Wring the towel out hard over a bowl. Let the liquid stand for 5 minutes, then pour off the water and keep the white starch at the bottom.", "tip": "Squeezing is the whole secret of crisp latkes. The starch helps them hold together." },
+      "Mix the potato and onion into the starch with the eggs, flour, baking powder, salt and pepper.",
+      { "text": "Heat the oil in a frying pan on medium-high. Fry flat spoonfuls, a few at a time, for 3 to 5 minutes on each side.", "tip": "Done when deep golden with crisp edges. If liquid gathers in the bowl, squeeze it out of each spoonful. Never leave hot oil alone." },
+      "Drain on kitchen paper and eat hot, with the sour cream and apple sauce."
+    ],
+    "tags": ["vegetarian", "comfort", "kid-friendly"], "keepsDays": 2, "equipment": ["grater", "clean kitchen towel", "large frying pan", "small pot"], "illustration": "🥔"
+  },
+  {
+    "id": "crispy-cheese-balls", "title": "Crispy fried cheese balls",
+    "description": "Three cheeses rolled into little balls and fried for two minutes: crisp outside, melting inside. Good before dinner or with a film. Inspired by RecipeTin Eats.",
+    "mealTypes": ["snack"], "cuisine": "everyday", "family": "snacks", "servings": 4, "prepMinutes": 40, "cookMinutes": 5,
+    "difficulty": "medium", "mainProtein": "dairy",
+    "ingredients": [
+      { "id": "mozzarella", "quantity": 125, "unit": "g", "note": "firm, for pizza" }, { "id": "cheddar", "quantity": 50, "unit": "g" },
+      { "id": "parmesan", "quantity": 25, "unit": "g" }, { "id": "flour", "quantity": 25, "unit": "g" },
+      { "id": "eggs", "quantity": 1, "unit": "piece" }, { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" },
+      { "id": "sunflower-oil", "quantity": 100, "unit": "ml", "note": "plus more to fill the pan 4 cm deep" }
+    ],
+    "steps": [
+      { "text": "Grate all the cheeses. Mix them with the flour, egg and pepper by hand, squeezing until you have a soft, sticky dough.", "tip": "Use firm pizza mozzarella. The soft kind in liquid is too wet and makes the oil spit." },
+      "Chill the dough for 30 minutes, so it is easier to roll.",
+      { "text": "With wet hands, roll it into small balls about 3 cm across, three for each person.", "tip": "Roll them smooth: cracks let the cheese leak out." },
+      { "text": "Heat 4 cm of oil in a small deep pot to 170 C. Fry the balls in two batches for 2 minutes each, moving them gently after the first 45 seconds.", "tip": "A crumb of bread should sizzle at once. Never fill the pot more than a third and never leave it alone." },
+      { "text": "Drain on kitchen paper and eat right away.", "tip": "They are at their best in the first 5 minutes, while the middle is still melted." }
+    ],
+    "tags": ["vegetarian", "festive", "kid-friendly"], "keepsDays": 0, "equipment": ["grater", "small deep pot", "slotted spoon"], "illustration": "🧀"
+  },
+  {
+    "id": "sticky-toffee-pudding", "title": "Sticky toffee pudding",
+    "description": "A soft, dark date cake soaked in warm toffee sauce. A British winter favourite, much easier than it looks. Inspired by The Woks of Life.",
+    "mealTypes": ["dessert"], "cuisine": "everyday", "family": "baking", "servings": 10, "prepMinutes": 30, "cookMinutes": 45,
+    "difficulty": "medium", "mainProtein": "none",
+    "ingredients": [
+      { "id": "dates", "quantity": 225, "unit": "g", "note": "pitted" }, { "id": "flour", "quantity": 190, "unit": "g" },
+      { "id": "butter", "quantity": 140, "unit": "g", "note": "soft" }, { "id": "sugar", "quantity": 250, "unit": "g", "note": "dark brown if you can find it" },
+      { "id": "eggs", "quantity": 2, "unit": "piece" }, { "id": "milk", "quantity": 120, "unit": "ml" },
+      { "id": "whipping-cream", "quantity": 180, "unit": "ml" }, { "id": "vanilla-sugar", "quantity": 10, "unit": "g" },
+      { "id": "baking-powder", "quantity": 2, "unit": "tsp" }, { "id": "baking-soda", "quantity": 1, "unit": "tsp" },
+      { "id": "salt", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      { "text": "Chop the dates, pour {180 ml} boiling water over them, stir in the bicarbonate of soda and leave for 20 minutes. Blend or mash to a paste.", "tip": "The soda softens the skins, so the dates melt into the cake." },
+      "Heat the oven to 175 C and line a 22 cm cake tin with baking paper.",
+      "Beat {85 g} of the butter with {100 g} of the sugar and the vanilla sugar until pale. Beat in the eggs one at a time.",
+      "Mix the flour, baking powder and salt. Stir them in by turns with the milk, then fold in the date paste.",
+      { "text": "Bake for 35 to 45 minutes.", "tip": "Done when the middle springs back and a skewer comes out clean." },
+      { "text": "For the sauce, simmer the rest of the butter and sugar with {120 ml} of the cream for 3 minutes, stirring, until it coats a spoon. Off the heat, stir in the rest of the cream.", "tip": "Boiling sugar burns badly, so do not taste it hot. With white sugar the sauce is paler but still good." },
+      { "text": "Prick the warm cake all over, pour on half the sauce and serve with the rest.", "tip": "Cut squares freeze well. Warm them up with a spoon of sauce." }
+    ],
+    "tags": ["vegetarian", "comfort", "festive", "freezer-friendly", "make-ahead"], "keepsDays": 4, "equipment": ["22 cm cake tin", "mixer", "stick blender", "small pot"], "illustration": "🍮"
+  },
+  {
+    "id": "cranberry-orange-chicken", "title": "Cranberry orange roast chicken",
+    "description": "Chicken legs roasted in an orange, mustard and cranberry sauce with a honey glaze. Festive, but made from a cheap cut. Inspired by Budget Bytes.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "everyday", "family": "oven", "servings": 4, "prepMinutes": 20, "cookMinutes": 60,
+    "difficulty": "medium", "mainProtein": "chicken",
+    "ingredients": [
+      { "id": "chicken-legs", "quantity": 1200, "unit": "g" }, { "id": "potato", "quantity": 800, "unit": "g" },
+      { "id": "orange", "quantity": 2, "unit": "piece" }, { "id": "dried-cranberries", "quantity": 80, "unit": "g" },
+      { "id": "onion", "quantity": 1, "unit": "piece" }, { "id": "garlic", "quantity": 10, "unit": "g" },
+      { "id": "mustard", "quantity": 40, "unit": "g" }, { "id": "honey", "quantity": 45, "unit": "g" },
+      { "id": "stock-cubes", "quantity": 2.5, "unit": "g" }, { "id": "paprika-powder", "quantity": 1, "unit": "tsp", "note": "smoked if you have it" },
+      { "id": "garlic-powder", "quantity": 1, "unit": "tsp" }, { "id": "thyme", "quantity": 1, "unit": "tsp" },
+      { "id": "olive-oil", "quantity": 1, "unit": "tbsp" }, { "id": "butter", "quantity": 20, "unit": "g" },
+      { "id": "salt", "quantity": 1.5, "unit": "tsp" }, { "id": "black-pepper", "quantity": 0.5, "unit": "tsp" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 210 C. Pat the chicken dry and rub it with the salt, pepper, paprika and garlic powder.", "tip": "If you have an hour, leave it uncovered in the fridge first. The skin gets crisper." },
+      "Heat the oil in a wide ovenproof pan and brown the chicken for 8 minutes skin side down and 2 minutes on the other side. Lift it out and pour off most of the fat.",
+      "Soften the sliced onion in the pan for 4 minutes, then add the garlic. Pour in the juice of one orange and {240 ml} water with the stock cube, thyme, most of the mustard and most of the honey. Simmer for 3 minutes.",
+      { "text": "Stir in the cranberries and set the chicken on top, skin side up. Roast for 20 minutes. Boil the potatoes meanwhile.", "tip": "Keep the skin above the sauce so it stays crisp. If you find fresh or frozen cranberries, use twice as many: they are sharper." },
+      { "text": "Brush the skin with the rest of the mustard and honey and roast for 15 minutes more.", "tip": "Done when the juices by the bone run clear. Cover loosely if the glaze gets too dark." },
+      "Lift out the chicken and stir the butter into the sauce. Serve with the potatoes and the second orange, sliced."
+    ],
+    "tags": ["festive", "high-protein"], "keepsDays": 3, "equipment": ["wide ovenproof pan", "pot"], "illustration": "🍊"
+  },
+  {
+    "id": "twice-baked-potatoes", "title": "Twice baked potatoes with bacon and cheese",
+    "description": "Baked potatoes scooped out, mashed with sour cream, bacon and cheddar, then baked again until bubbling. Inspired by Budget Bytes.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "everyday", "family": "oven", "servings": 4, "prepMinutes": 20, "cookMinutes": 80,
+    "difficulty": "easy", "mainProtein": "dairy",
+    "ingredients": [
+      { "id": "potato", "quantity": 1000, "unit": "g", "note": "4 large ones" }, { "id": "bacon", "quantity": 120, "unit": "g" },
+      { "id": "cheddar", "quantity": 140, "unit": "g" }, { "id": "sour-cream", "quantity": 120, "unit": "g" },
+      { "id": "butter", "quantity": 40, "unit": "g" }, { "id": "milk", "quantity": 60, "unit": "ml" },
+      { "id": "spring-onion", "quantity": 40, "unit": "g" }, { "id": "olive-oil", "quantity": 1, "unit": "tbsp" },
+      { "id": "salt", "quantity": 0.5, "unit": "tsp" }, { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 200 C. Scrub and dry the potatoes, prick them with a fork, rub with the oil and half the salt and bake for 60 minutes.", "tip": "Done when a knife slides into the middle without any push." },
+      "Meanwhile fry the diced bacon until crisp and drain it on kitchen paper. Grate the cheddar and slice the spring onions.",
+      { "text": "Let the potatoes cool for 5 minutes, halve them lengthwise and scoop out the middle.", "tip": "Leave about half a centimetre of potato on the skin, so the shells hold their shape." },
+      "Mash the insides with the butter, sour cream, milk, pepper and the rest of the salt. Fold in the bacon, half the spring onions and about a third of the cheese.",
+      { "text": "Fill the shells, top with the rest of the cheese and bake for 20 minutes until hot and golden.", "tip": "You can fill them a day ahead and keep them in the fridge. Then give the second bake 10 minutes more." },
+      "Scatter with the rest of the spring onions. A green salad next to them makes it a full meal."
+    ],
+    "tags": ["comfort", "kid-friendly", "freezer-friendly"], "keepsDays": 3, "equipment": ["baking tray", "frying pan", "potato masher"], "illustration": "🥔"
+  },
+  {
+    "id": "ginger-honey-pork-noodles", "title": "Ginger and honey pork noodles",
+    "description": "Strips of pork stir-fried with ginger, pepper and green beans in a shiny honey and soy sauce, on noodles. Inspired by BBC Good Food.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "chinese", "family": "noodles", "servings": 4, "prepMinutes": 15, "cookMinutes": 15,
+    "difficulty": "easy", "mainProtein": "pork",
+    "ingredients": [
+      { "id": "pork-loin", "quantity": 500, "unit": "g", "note": "boneless" }, { "id": "noodles", "quantity": 250, "unit": "g" },
+      { "id": "green-beans", "quantity": 200, "unit": "g", "note": "fresh or frozen" }, { "id": "bell-pepper", "quantity": 2, "unit": "piece" },
+      { "id": "ginger", "quantity": 20, "unit": "g" }, { "id": "garlic", "quantity": 10, "unit": "g" },
+      { "id": "soy-sauce", "quantity": 4, "unit": "tbsp" }, { "id": "honey", "quantity": 40, "unit": "g" },
+      { "id": "cornstarch", "quantity": 1, "unit": "tbsp" }, { "id": "sunflower-oil", "quantity": 2, "unit": "tbsp" },
+      { "id": "sesame", "quantity": 1, "unit": "tbsp" }
+    ],
+    "steps": [
+      "Stir the cornflour with {2 tbsp} cold water, then add the soy sauce and honey. Cut the pork and peppers into thin strips and chop the ginger and garlic.",
+      { "text": "Boil the green beans for 5 minutes, add the noodles and cook them as the pack says. Drain.", "tip": "Beans and noodles share one pot. Rinse the noodles quickly so they do not stick together." },
+      { "text": "Heat the oil in a wok or large frying pan until very hot and fry the pork for 3 minutes until browned.", "tip": "Thin strips cook in minutes and stay juicy. Fry in two batches if the pan is small." },
+      "Add the ginger, garlic and peppers and stir-fry for 3 minutes.",
+      { "text": "Turn the heat down, stir the sauce once more and pour it in. Cook for 1 minute until it thickens, then toss in the beans.", "tip": "Done when the sauce turns shiny and clings to the meat." },
+      "Serve over the noodles with sesame seeds."
+    ],
+    "tags": ["quick", "high-protein"], "keepsDays": 2, "equipment": ["wok or large frying pan", "pot"], "illustration": "🍜"
+  },
+  {
+    "id": "turkey-noodle-soup", "title": "Turkey soup with vegetables and pasta",
+    "description": "A big pot of turkey, root vegetables and pasta. The best use for leftover Christmas turkey, and just as good with fresh turkey breast. Inspired by Budget Bytes.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "everyday", "family": "soup", "servings": 6, "prepMinutes": 15, "cookMinutes": 50,
+    "difficulty": "easy", "mainProtein": "turkey",
+    "ingredients": [
+      { "id": "turkey-breast", "quantity": 600, "unit": "g", "note": "or leftover roast turkey" }, { "id": "pasta", "quantity": 240, "unit": "g", "note": "small shapes" },
+      { "id": "carrot", "quantity": 3, "unit": "piece" }, { "id": "celeriac", "quantity": 200, "unit": "g", "note": "or celery" },
+      { "id": "onion", "quantity": 1, "unit": "piece" }, { "id": "garlic", "quantity": 10, "unit": "g" },
+      { "id": "stock-cubes", "quantity": 16, "unit": "g" }, { "id": "thyme", "quantity": 0.5, "unit": "tsp" },
+      { "id": "rosemary", "quantity": 0.5, "unit": "tsp" }, { "id": "bay-leaves", "quantity": 0.5, "unit": "g" },
+      { "id": "vinegar", "quantity": 1, "unit": "tbsp" }, { "id": "olive-oil", "quantity": 2, "unit": "tbsp" },
+      { "id": "black-pepper", "quantity": 0.25, "unit": "tsp" }
+    ],
+    "steps": [
+      "Dice the onion, carrots and celeriac. Soften them in the oil in a big pot on medium for 6 minutes. Stir in the garlic, thyme, rosemary and pepper for 1 minute.",
+      { "text": "Add {2000 ml} water, the stock cubes, the bay leaves and the raw turkey breast in one piece. Simmer gently for 30 minutes.", "tip": "Leftover roast turkey? Simmer its bones here instead and keep the meat for the end. Browned in the oven for 30 minutes first, the bones give even more flavour." },
+      { "text": "Lift out the turkey and pull it into pieces with two forks. Take out the bay leaves and any bones.", "tip": "Fresh turkey is done when it is white all the way through, with no pink." },
+      "Bring the soup to a boil and cook the pasta in it for about 8 minutes.",
+      { "text": "Return the turkey, or add the leftover meat, and heat for 3 minutes. Stir in the vinegar and taste for salt.", "tip": "The spoon of vinegar wakes the whole pot up. If you want leftovers, cook the pasta separately so it does not swell." }
+    ],
+    "tags": ["high-protein", "kid-friendly", "comfort", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["big pot"], "illustration": "🍲"
+  },
+  {
+    "id": "honey-garlic-chicken", "title": "Honey garlic chicken with rice",
+    "description": "Bites of chicken in a sticky honey, garlic and soy sauce. Half an hour, mostly things you already have at home. Inspired by Budget Bytes.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "chinese", "family": "rice", "servings": 4, "prepMinutes": 10, "cookMinutes": 20,
+    "difficulty": "easy", "mainProtein": "chicken",
+    "ingredients": [
+      { "id": "chicken-breast", "quantity": 700, "unit": "g" }, { "id": "rice", "quantity": 300, "unit": "g" },
+      { "id": "honey", "quantity": 90, "unit": "g" }, { "id": "soy-sauce", "quantity": 2, "unit": "tbsp" },
+      { "id": "vinegar", "quantity": 1, "unit": "tbsp" }, { "id": "chili-sauce", "quantity": 1, "unit": "tsp" },
+      { "id": "sesame-oil", "quantity": 2, "unit": "tsp" }, { "id": "cornstarch", "quantity": 1, "unit": "tbsp" },
+      { "id": "flour", "quantity": 20, "unit": "g" }, { "id": "garlic", "quantity": 15, "unit": "g" },
+      { "id": "butter", "quantity": 20, "unit": "g" }, { "id": "olive-oil", "quantity": 3, "unit": "tbsp" },
+      { "id": "spring-onion", "quantity": 30, "unit": "g" }, { "id": "salt", "quantity": 0.5, "unit": "tsp" },
+      { "id": "black-pepper", "quantity": 0.5, "unit": "tsp" }
+    ],
+    "steps": [
+      "Put the rice on to cook. Whisk the honey, soy sauce, vinegar, chili sauce, sesame oil and cornflour in a cup.",
+      "Cut the chicken into bite-size pieces, season with the salt and pepper and toss in the flour.",
+      { "text": "Fry the chicken in the oil in a large pan on medium-high, in two batches, for about 6 minutes each. Lift it out.", "tip": "Done when golden outside and white right through. In one big batch it would steam and stay pale." },
+      "Turn the heat to medium-low, melt the butter and cook the chopped garlic for 30 seconds.",
+      { "text": "Stir the sauce again, pour it in and simmer for 2 minutes, scraping the pan, until it thickens.", "tip": "Too thick? A splash of water loosens it." },
+      "Turn the chicken through the sauce for 1 minute and serve over the rice with sliced spring onion."
+    ],
+    "tags": ["quick", "high-protein", "kid-friendly"], "keepsDays": 3, "equipment": ["large frying pan", "pot"], "illustration": "🍯"
+  },
+  {
+    "id": "chicken-chorizo-ragu", "title": "Chicken and chorizo ragu with potatoes",
+    "description": "Chicken simmered with smoky sausage, paprika and tomatoes until it falls apart, spooned over soft potatoes with sour cream. Inspired by BBC Good Food.",
+    "mealTypes": ["lunch", "dinner"], "cuisine": "mediterranean", "family": "stew", "servings": 4, "prepMinutes": 15, "cookMinutes": 55,
+    "difficulty": "easy", "mainProtein": "chicken",
+    "ingredients": [
+      { "id": "chicken-legs", "quantity": 1000, "unit": "g", "note": "skin removed" }, { "id": "sausages", "quantity": 120, "unit": "g", "note": "chorizo, or a spicy smoked sausage" },
+      { "id": "potato", "quantity": 800, "unit": "g" }, { "id": "canned-tomatoes", "quantity": 400, "unit": "g", "note": "1 can" },
+      { "id": "sun-dried-tomatoes", "quantity": 60, "unit": "g" }, { "id": "onion", "quantity": 1, "unit": "piece", "note": "red if possible" },
+      { "id": "garlic", "quantity": 10, "unit": "g" }, { "id": "paprika-powder", "quantity": 1, "unit": "tsp", "note": "smoked if you have it" },
+      { "id": "chili-flakes", "quantity": 0.25, "unit": "tsp" }, { "id": "stock-cubes", "quantity": 1, "unit": "g" },
+      { "id": "lemon", "quantity": 0.5, "unit": "piece" }, { "id": "sour-cream", "quantity": 80, "unit": "g" },
+      { "id": "parsley", "quantity": 10, "unit": "g" }, { "id": "salt", "quantity": 0.5, "unit": "tsp" }
+    ],
+    "steps": [
+      { "text": "Fry the diced sausage in a dry pot on medium for 5 minutes until its fat runs out and the edges brown.", "tip": "That red, smoky fat flavours the whole pot, so no oil is needed." },
+      "Add the chopped onion and cook for 5 minutes. Stir in the garlic, paprika, chili and chopped sun-dried tomatoes for 1 minute.",
+      "Add the chicken and turn it in the spices for 4 minutes. Pour in the tomatoes, the stock cube and {100 ml} water and add the salt.",
+      { "text": "Cover and simmer gently for 40 minutes. Boil the potatoes meanwhile.", "tip": "Done when the meat comes off the bone with a fork. Take the lid off for the last 10 minutes if the sauce is thin." },
+      "Take out the bones, pull the meat apart in the sauce and stir in the lemon juice.",
+      { "text": "Spoon over the split potatoes and top with sour cream and parsley.", "tip": "It is just as good over pasta or rice, and it freezes well without the potatoes." }
+    ],
+    "tags": ["high-protein", "freezer-friendly", "comfort", "cook-once-eat-twice"], "keepsDays": 3, "equipment": ["heavy pot with a lid", "pot"], "illustration": "🥘"
+  }
+]
