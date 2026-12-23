@@ -17,6 +17,7 @@ import { SettingsScreen } from '../screens/Settings';
 import { ShoppingScreen } from '../screens/Shopping';
 import { ShoppingMode } from '../screens/ShoppingMode';
 import { TabBar } from '../ui/kit';
+import { useOwnFood } from './actions';
 import { requestPersistence } from './db';
 import { loadPhotos } from './photos';
 import { usePriceData } from './prices';
@@ -32,6 +33,15 @@ export function Shell() {
     if (!ready) void Promise.all([loadData(), loadPhotos()]).then(() => setReady(true));
     void requestPersistence();
   }, []);
+
+  // On opening, and when the app comes back to the screen on a new day.
+  useEffect(() => {
+    if (!ready) return;
+    const check = () => document.visibilityState === 'visible' && useOwnFood();
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, [ready]);
 
   const prices = usePriceData(d.settings);
 

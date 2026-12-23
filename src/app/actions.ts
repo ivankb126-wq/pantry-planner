@@ -4,13 +4,33 @@ import { zagrebToday } from '../lib/format';
 import { addDays, wholeServings } from '../planner/evaluate';
 import type { PlanResult } from '../planner/types';
 import { INGREDIENTS, RECIPE_BY_ID } from './catalog';
-import { cookNeeds, mealPortions, stock, useFood } from './pantry';
-import { makePlan, portionsFor, swapInPlan } from './planning';
+import { ownFood } from './coach';
+import { cookNeeds, mealPortions, stock, takeFromPantry, useFood } from './pantry';
+import { makePlan, portionsFor, swapInPlan, todayIndex } from './planning';
 import { keepRecap } from './recap';
 import type { PriceData } from './prices';
 import { type Amount, type AppData, type PantryEntry, type SavedPlan, getData, update } from './state';
 
+/**
+ * The shake and the snack are not in the plan, so nobody taps "Mark cooked"
+ * for them: take their food out of the pantry for each day that has passed.
+ */
+export function useOwnFood(): void {
+  const { plan } = getData();
+  if (!plan) return;
+  const passed = Math.min(7, Math.max(0, todayIndex(plan)));
+  if (plan.ownDays != null && plan.ownDays >= passed) return;
+  update((d) => {
+    if (!d.plan) return;
+    // A plan from before this existed starts counting now.
+    const days = passed - (d.plan.ownDays ?? passed);
+    d.plan.ownDays = passed;
+    if (days > 0) d.pantry = takeFromPantry(d.pantry, ownFood(d.settings, days)).pantry;
+  });
+}
+
 export function newPlan(prices: PriceData, favourites = false): SavedPlan | null {
+  useOwnFood();
   const before = getData().plan;
   const { plan } = makePlan(getData(), prices, undefined, favourites);
   update((d) => {

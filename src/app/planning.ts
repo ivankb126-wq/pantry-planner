@@ -7,7 +7,7 @@ import { CHILD_PORTION, addDays } from '../planner/evaluate';
 import { generatePlan, scorePlan, swapMeal, swapOptions } from '../planner/planner';
 import type { PantryItem, PlanInput, PlanResult, PlannerRecipe } from '../planner/types';
 import { INGREDIENTS, RECIPES } from './catalog';
-import { targetsPerAdult } from './coach';
+import { ownFood, targetsPerAdult } from './coach';
 import type { PriceData } from './prices';
 import { type AppData, type PantryEntry, type SavedPlan, type Settings, settingsKey } from './state';
 
@@ -52,6 +52,7 @@ export function planInput(
     days: 7,
     startDate,
     meals: s.meals,
+    ownFood: ownFood(s, 7).map((f) => ({ id: f.ingredient, amount: f.amount })),
     diet: s.diet,
     dislikes: s.dislikes,
     pantry,
@@ -95,6 +96,7 @@ export function makePlan(d: AppData, prices: PriceData, seed = Math.floor(Math.r
       createdAt: new Date().toISOString(),
       pantryAtStart: pantry,
       recent,
+      ownDays: 0,
       ...(favourites ? { favourites: true } : {}),
     },
     result,

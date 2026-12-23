@@ -4,7 +4,7 @@
 
 import { dietAllows } from '../lib/nutrition';
 import { SEASON, monthOf } from '../lib/seasons';
-import { type Context, buildContext, evaluate } from './evaluate';
+import { type Context, buildContext, evaluate, DEFAULT_PROTEIN, isProteinSnack } from './evaluate';
 import { type Meal, type PlanInput, type PlanResult, SLOT_ORDER, type Slot } from './types';
 
 export function mulberry32(seed: number): () => number {
@@ -97,6 +97,7 @@ export function buildPools(ctx: Context): Pools {
       let list = cache.get(key);
       if (!list) {
         const max = input.settings.weekdayMaxMinutes;
+        const training = (input.settings.proteinTarget ?? DEFAULT_PROTEIN) > DEFAULT_PROTEIN;
         list = ok
           .filter((r) => {
             const fits =
@@ -106,8 +107,8 @@ export function buildPools(ctx: Context): Pools {
             if (!fits) return false;
             if ((noSoup && r.family === 'soup') || (noSalad && r.family === 'salad')) return false;
             if ((slot === 'starter' || slot === 'side') && offSeason(r)) return false;
-            // Snacks: batch snacks only. Lunch/dinner: not desserts or snacks.
-            if (slot === 'snack' && !r.tags.includes('batch')) return false;
+            // Snacks: a batch that lasts days, or a quick one with protein for training. Lunch/dinner: not desserts or snacks.
+            if (slot === 'snack' && !r.tags.includes('batch') && !(training && isProteinSnack(r) && r.facts.totalMinutes <= 20)) return false;
             if (!weekday) return true;
             if (slot === 'breakfast') return r.facts.totalMinutes <= Math.min(max, 25);
             if (slot === 'lunch' || slot === 'dinner' || slot === 'starter' || slot === 'side') return r.facts.totalMinutes <= max;

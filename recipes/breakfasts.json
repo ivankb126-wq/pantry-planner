@@ -175,7 +175,7 @@
   {
     "id": "cottage-cheese-tomato-toast", "title": "Cottage cheese and tomato toast",
     "description": "Fresh cottage cheese on toast with tomato, cucumber, a little olive oil and black pepper.",
-    "mealTypes": ["breakfast"], "cuisine": "croatian-continental", "family": "bread", "servings": 2, "prepMinutes": 5, "cookMinutes": 2,
+    "mealTypes": ["breakfast", "snack"], "cuisine": "croatian-continental", "family": "bread", "servings": 2, "prepMinutes": 5, "cookMinutes": 2,
     "difficulty": "easy", "mainProtein": "dairy",
     "ingredients": [
       { "id": "cottage-cheese", "quantity": 250, "unit": "g" }, { "id": "bread", "quantity": 120, "unit": "g" },

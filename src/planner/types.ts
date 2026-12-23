@@ -79,6 +79,8 @@ export interface PlanInput {
   days: number;
   startDate: string; // YYYY-MM-DD, the first planned day
   meals: MainSlot[];
+  /** Food for meals somebody has outside the plan (a breakfast shake), for all the days: only bought, never planned. */
+  ownFood?: { id: string; amount: number }[];
   diet: Diet | 'none';
   dislikes: string[]; // ingredient ids to avoid
   pantry: PantryItem[];

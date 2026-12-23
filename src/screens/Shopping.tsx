@@ -4,6 +4,7 @@
 import { useState } from 'preact/hooks';
 import { AISLE_LABEL, AISLE_ORDER, INGREDIENTS, ingName } from '../app/catalog';
 import { removeExtra } from '../app/actions';
+import { ownChoice } from '../app/coach';
 import { buyFor, priceIndex } from '../app/costs';
 import { stock } from '../app/pantry';
 import { planResult } from '../app/planning';
@@ -223,6 +224,7 @@ export function ShoppingScreen({ prices }: { prices: PriceState }) {
 
   const { result, all, extraKeys, stores } = sd;
   const checked = d.shoppingChecked;
+  const own = (['breakfast', 'snack'] as const).map((slot) => ownChoice(d.settings, slot)).filter((o) => o !== null);
   const shown = tab === 'all' ? stores : stores.filter((s) => s === tab);
   const lines = all.filter((l) => shown.includes(l.store));
   const inBasket = lines.filter((l) => checked[lineKey(l)]);
@@ -261,6 +263,12 @@ export function ShoppingScreen({ prices }: { prices: PriceState }) {
           <IconShare size={20} /> Share
         </button>
       </div>
+
+      {own.length > 0 && (
+        <p class="sub own-note">
+          Includes 7 days of: {own.map((o) => o.label.toLowerCase()).join(', ')}. <a href="#/settings">Change in Settings</a>
+        </p>
+      )}
 
       <StoreCompare />
 

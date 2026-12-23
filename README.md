@@ -4,7 +4,7 @@ A personal meal-planning web app for Croatia. It plans a week of meals for a
 number of people and a weekly budget, using real daily prices from Lidl,
 Kaufland, Konzum, Spar and Plodine. The full plan is in [SPEC.md](SPEC.md).
 
-Status: **all milestones done** (price pipeline, 262 ingredients, 427 recipes,
+Status: **all milestones done** (price pipeline, 263 ingredients, 456 recipes,
 348 of them with a photo, planner engine, the app screens, the living pantry,
 works offline and installs on the iPhone home screen, and the milestone 7
 extras: real deal check, seasonal produce, shopping mode, sharing the list,
@@ -84,6 +84,11 @@ from Rep Coach. Portions grow with it (above 2200 kcal), and the plan page gets
 "Copy this week", which Rep Coach reads with "Paste my week". The apps swap text
 because iPhone keeps each Home Screen app's data apart. The build also publishes
 `meals.json` (every recipe's calories and protein), which Rep Coach reads.
+With Breakfast or Snack off in Meals, the shake and the snack this person eats
+outside the plan still go on the shopping list and in the budget (7 days, chosen
+in Settings, Training), and each day that passes takes them out of the pantry.
+With Snack on, training weeks may use quick protein snacks
+([recipes/protein-snacks.json](recipes/protein-snacks.json)), not only batches.
 Stores near me: the store picker's "Find stores near me" asks the phone where
 it is (rounded to about 100 m, kept on the phone only) and lists the nearest
 stores of every chain with their distance. Store positions come from

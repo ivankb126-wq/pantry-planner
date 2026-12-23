@@ -179,6 +179,12 @@ function pickClassic(input: PlanInput, offers: Map<string, Offer[]>, hidden: Set
   return list[(x >>> 0) % list.length];
 }
 
+/** Skyr, tuna or eggs rather than a muffin: at least 18 g of protein, and not mostly pastry. */
+export function isProteinSnack(r: PlannerRecipe): boolean {
+  const f = r.facts.perServing;
+  return f.protein >= 18 && f.protein * 4 >= 0.22 * f.kcal;
+}
+
 export function buildContext(input: PlanInput): Context {
   const portions = Math.max(1, input.adults + CHILD_PORTION * input.children);
   const recipes = new Map(input.recipes.map((r) => [r.id, r]));
@@ -277,6 +283,8 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
       usedBy.get(id)!.add(i);
     }
   });
+
+  for (const { id, amount } of input.ownFood ?? []) if (input.ingredients[id]) need.set(id, (need.get(id) ?? 0) + amount);
 
   const shopping: ShoppingLine[] = [];
   const fromPantry: { ingredient: string; amount: number }[] = [];
@@ -425,6 +433,10 @@ export function evaluate(ctx: Context, meals: Meal[]): PlanResult {
     (eUnder > 0 ? eUnder * 80 + Math.max(0, eUnder - 0.05) * 300 : 0) + (eOver > roomOver ? (eOver - roomOver) * 250 : 0);
   // A protein goal somebody chose (for training) counts about as much as energy.
   b.protein = shortfall(perPersonDay.protein, P) * (proteinTarget > DEFAULT_PROTEIN ? 120 : 25);
+  // For training, a snack with real protein (skyr, tuna, eggs) beats a muffin.
+  if (proteinTarget > DEFAULT_PROTEIN) {
+    b.snack = -4.5 * meals.filter((m) => m.slot === 'snack' && isProteinSnack(ctx.recipes.get(m.recipeId)!)).length;
+  }
   b.fibre = shortfall(perPersonDay.fibre, 25 * s) * 15;
   b.veg = shortfall(perPersonDay.vegPortions, 3 * s) * 20;
   b.sugar = excess(perPersonDay.addedSugar, 30 * s) * 10;

@@ -7,9 +7,10 @@
 
 import { type MainSlot, type PlanResult, SLOT_ORDER } from '../planner/types';
 import { DEFAULT_PROTEIN, MEAL_SHARE, mealSize, wholeServings } from '../planner/evaluate';
-import { RECIPE_BY_ID } from './catalog';
+import { dietAllows, toIngredientUnit } from '../lib/nutrition';
+import { INGREDIENTS, RECIPE_BY_ID } from './catalog';
 import { mealPortions } from './pantry';
-import type { SavedPlan, Settings, Trainee } from './state';
+import type { Amount, OwnSlot, SavedPlan, Settings, Trainee } from './state';
 
 export const TRAINEE_KCAL = { min: 1600, max: 4200 };
 export const TRAINEE_PROTEIN = { min: 60, max: 240 };
@@ -63,6 +64,65 @@ export function targetsPerAdult(s: Pick<Settings, 'adults' | 'energyTarget' | 't
   const energy = (kcal + (s.adults - 1) * s.energyTarget) / s.adults;
   const plate = kcal / energy;
   return { energy, protein: Math.max(DEFAULT_PROTEIN, s.trainee.protein / plate), plate };
+}
+
+// ---------------------------------------------------------------- the shake and the snack
+
+/** The shake of Rep Coach. Whey is left out: food shops rarely list it. */
+const WHEY_SHAKE = 'whey-shake';
+const WHEY_SHAKE_FOOD: { id: string; quantity: number; unit: 'ml' | 'g' | 'piece' | 'tbsp'; optional?: boolean }[] = [
+  { id: 'milk', quantity: 500, unit: 'ml' },
+  { id: 'oats', quantity: 50, unit: 'g' },
+  { id: 'banana', quantity: 1, unit: 'piece' },
+  { id: 'peanut-butter', quantity: 1, unit: 'tbsp' },
+];
+
+/** What can be bought for the meals outside the plan; the first one is the usual one. */
+export const OWN_FOOD: Record<OwnSlot, { id: string; label: string }[]> = {
+  breakfast: [
+    { id: WHEY_SHAKE, label: 'Shake with whey powder' },
+    { id: 'oat-banana-training-shake', label: 'Shake with skyr, no powder' },
+  ],
+  snack: ['skyr-berries-muesli', 'skyr-apple-hazelnuts', 'svjezi-sir-s-paprikom', 'cottage-cheese-tomato-toast', 'egg-ham-sandwich', 'tuna-corn-sandwich', 'sardine-toast-lemon', 'chicken-skyr-wrap', 'cocoa-banana-milkshake'].map((id) => ({
+    id,
+    label: RECIPE_BY_ID.get(id)?.title ?? id,
+  })),
+};
+
+function foodFor(id: string): Amount[] {
+  const r = id === WHEY_SHAKE ? { ingredients: WHEY_SHAKE_FOOD, servings: 1 } : RECIPE_BY_ID.get(id);
+  if (!r) return [];
+  return r.ingredients.flatMap((ri) => {
+    const ing = INGREDIENTS[ri.id];
+    return !ing || ri.optional ? [] : [{ ingredient: ri.id, amount: toIngredientUnit(ing, ri.quantity, ri.unit) / r.servings }];
+  });
+}
+
+type OwnSettings = Pick<Settings, 'trainee' | 'meals' | 'diet' | 'dislikes'>;
+
+/** The options that fit the diet and leave out what nobody wants. */
+export function ownOptions(s: OwnSettings, slot: OwnSlot): { id: string; label: string }[] {
+  return OWN_FOOD[slot].filter(({ id }) => {
+    const food = foodFor(id);
+    return food.length > 0 && food.every((f) => !s.dislikes.includes(f.ingredient) && dietAllows(s.diet, INGREDIENTS[f.ingredient]?.diet ?? 'meat'));
+  });
+}
+
+/** What is bought for a breakfast or snack outside the plan, or null for nothing. */
+export function ownChoice(s: OwnSettings, slot: OwnSlot): { id: string; label: string } | null {
+  if (!s.trainee || s.meals.includes(slot) || s.trainee.shop?.[slot] === null) return null;
+  const options = ownOptions(s, slot);
+  return options.find((o) => o.id === s.trainee?.shop?.[slot]) ?? options[0] ?? null;
+}
+
+/** Food for the shake and the snack, for this many days. */
+export function ownFood(s: OwnSettings, days: number): Amount[] {
+  const sum = new Map<string, number>();
+  for (const slot of ['breakfast', 'snack'] as const) {
+    const choice = ownChoice(s, slot);
+    for (const f of choice ? foodFor(choice.id) : []) sum.set(f.ingredient, (sum.get(f.ingredient) ?? 0) + f.amount * days);
+  }
+  return [...sum].map(([ingredient, amount]) => ({ ingredient, amount }));
 }
 
 export interface CoachMeal {

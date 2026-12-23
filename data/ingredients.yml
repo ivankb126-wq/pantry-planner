@@ -593,8 +593,23 @@ ingredients:
     nutrition: {kcal: 115, protein: 5, carbs: 4, sugar: 4, fat: 9, sat_fat: 6, fibre: 0, salt: 0.1}
     match:
       keep: [JOG]
-      include: ["GRCK* JOGURT*", "JOGURT* GRCK*", "GREEK* YOG*", "GRCKI TIP*", "GRCK* TIP*", "SKYR*"]
+      include: ["GRCK* JOGURT*", "JOGURT* GRCK*", "GREEK* YOG*", "GRCKI TIP*", "GRCK* TIP*"]
       exclude: [SIR, BERRY*, ZOB*, GROZ*, VAN, BRES*, MAR, TEK, KUP, VOC*, JAGOD*, BRESK*, BANAN*, VANILI*, COKOLAD*, SUMSK*, BOROVN*, MALIN*, VISNJ*, MARELIC*, KUPIN*, MANGO*, LIMUN*, KOKOS*, MED*, ORAH*, MUESLI*, GRANOL*, PRELJEV*, UMAK*, DRESING*, LJESNJAK*, KARAMEL*, SMOKV*, PISTAC*, CIMET*, TIRAMIS*]
+
+  - id: skyr
+    name: Skyr
+    diet: vegetarian
+    category: dairy
+    storage: fridge
+    unit: g
+    package: carton
+    packages: [150, 400, 450, 500, 1000]
+    shelf_life_days: 10
+    nutrition: {kcal: 63, protein: 11, carbs: 4, sugar: 4, fat: 0.2, sat_fat: 0.1, fibre: 0, salt: 0.1}
+    match:
+      keep: [JOG, PROTEIN*]
+      include: ["SKYR*"]
+      exclude: [SIR, BERRY*, ZOB*, GROZ*, VAN, BRES*, MAR, TEK, KUP, VOC*, JAGOD*, BRESK*, BANAN*, VANILI*, COKOLAD*, SUMSK*, BOROVN*, MALIN*, VISNJ*, MARELIC*, KUPIN*, MANGO*, LIMUN*, KOKOS*, MED*, ORAH*, MUESLI*, GRANOL*, PRELJEV*, UMAK*, DRESING*, LJESNJAK*, KARAMEL*, SMOKV*, PISTAC*, CIMET*, TIRAMIS*, NAPITAK*, DRINK*, SLADOLED*, PUDING*, ANANAS*, KIVI*, JABUK*, KRUSK*, KAVA*, STRACCIAT*, STRACIAT*]
 
   - id: butter
     name: Butter

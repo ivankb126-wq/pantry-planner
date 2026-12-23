@@ -42,6 +42,7 @@ export const SUBSTITUTES: Record<string, Swap[]> = {
   'oat-drink': [s('milk'), s('soy-drink')],
   yogurt: [s('greek-yogurt', 1, 'thicker'), s('kefir'), s('sour-cream')],
   'greek-yogurt': [s('yogurt', 1, 'thinner: drain it in a sieve if you can'), s('sour-cream')],
+  skyr: [s('greek-yogurt', 1, 'less protein'), s('cottage-cheese', 1, 'grainier: blend it smooth if you like')],
   'sour-cream': [s('greek-yogurt'), s('yogurt'), s('cooking-cream')],
   'cooking-cream': [s('whipping-cream'), s('sour-cream', 1, 'stir it in at the end, do not boil'), s('milk', 1, 'thinner: add a knob of butter')],
   'whipping-cream': [s('cooking-cream', 1, 'for cooking only, it will not whip')],

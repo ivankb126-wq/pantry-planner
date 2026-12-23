@@ -12,7 +12,7 @@ import { InstallSteps, isInstalled } from './Install';
 import { storeSummary } from './Plan';
 import { setAllPhotos } from '../app/photos';
 import { saveBackup } from '../app/backup';
-import { DEFAULT_TRAINEE, parseTargets, TRAINEE_KCAL, TRAINEE_PROTEIN } from '../app/coach';
+import { DEFAULT_TRAINEE, ownChoice, ownOptions, parseTargets, TRAINEE_KCAL, TRAINEE_PROTEIN } from '../app/coach';
 
 function set(p: Partial<Settings>) {
   update((x) => {
@@ -228,7 +228,7 @@ function TrainingGroup({ s }: { s: Settings }) {
   const use = (pasted: string): boolean => {
     const found = parseTargets(pasted);
     if (!found) return false;
-    set({ trainee: found });
+    set({ trainee: { ...found, ...(t?.shop ? { shop: t.shop } : {}) } });
     setToast(`Set to ${found.kcal} kcal and ${found.protein} g protein. Make a new plan to use it.`);
     return true;
   };
@@ -257,6 +257,37 @@ function TrainingGroup({ s }: { s: Settings }) {
           <>
             <Stepper label="Energy a day" value={t.kcal} {...TRAINEE_KCAL} step={100} onChange={(v) => set({ trainee: { ...t, kcal: v } })} format={(v) => `${v} kcal`} />
             <Stepper label="Protein a day" value={t.protein} {...TRAINEE_PROTEIN} step={5} onChange={(v) => set({ trainee: { ...t, protein: v } })} format={(v) => `${v} g`} />
+            {(['breakfast', 'snack'] as const).map((slot) => {
+              if (s.meals.includes(slot)) return null;
+              const label = slot === 'breakfast' ? 'Buy for the breakfast shake' : 'Buy for the snack';
+              return (
+                <label key={slot} class="list-row own-food">
+                  <span class="grow">
+                    {label}
+                    <small>7 days, on the shopping list and in the budget</small>
+                  </span>
+                  <select
+                    value={ownChoice(s, slot)?.id ?? ''}
+                    onChange={(e) => {
+                      const v = (e.target as HTMLSelectElement).value;
+                      set({ trainee: { ...t, shop: { ...t.shop, [slot]: v || null } } });
+                    }}
+                  >
+                    {ownOptions(s, slot).map((o) => (
+                      <option key={o.id} value={o.id}>
+                        {o.label}
+                      </option>
+                    ))}
+                    <option value="">Nothing</option>
+                  </select>
+                </label>
+              );
+            })}
+            {(ownChoice(s, 'breakfast') || ownChoice(s, 'snack')) && (
+              <p class="group-note">
+                Each day that passes takes its shake and snack out of your pantry.{ownChoice(s, 'breakfast')?.id === 'whey-shake' ? ' Whey powder is not on the list, because food shops rarely sell it.' : ''}
+              </p>
+            )}
           </>
         )}
         <div class="list-row buttons">

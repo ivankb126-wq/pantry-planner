@@ -1,0 +1,597 @@
+[
+  {
+    "id": "skyr-berries-muesli",
+    "title": "Skyr with berries and muesli",
+    "description": "A big bowl of thick skyr with berries, honey and crunchy muesli. Ready in three minutes and as much protein as a small steak.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "everyday",
+    "family": "fruit",
+    "servings": 1,
+    "prepMinutes": 3,
+    "cookMinutes": 0,
+    "difficulty": "easy",
+    "mainProtein": "dairy",
+    "ingredients": [
+      {
+        "id": "skyr",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "id": "frozen-berries",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "id": "muesli",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "id": "honey",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Put the berries in a bowl and let them thaw for 10 minutes, or warm them for 40 seconds in the microwave.",
+        "tip": "The juice they give is the sauce, so keep it."
+      },
+      {
+        "text": "Add the skyr, scatter the muesli over it and finish with the honey.",
+        "tip": "Taking it with you? Keep the muesli apart until you eat, so it stays crunchy."
+      }
+    ],
+    "tags": [
+      "high-protein",
+      "quick",
+      "vegetarian",
+      "no-cook"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "bowl"
+    ],
+    "illustration": "🥣"
+  },
+  {
+    "id": "skyr-apple-hazelnuts",
+    "title": "Skyr with apple, oats and hazelnuts",
+    "description": "Grated apple, cinnamon and toasted oats turn plain skyr into something close to apple pie.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "everyday",
+    "family": "fruit",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 4,
+    "difficulty": "easy",
+    "mainProtein": "dairy",
+    "ingredients": [
+      {
+        "id": "skyr",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "id": "apple",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "oats",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "id": "hazelnuts",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "id": "honey",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "cinnamon",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Chop the hazelnuts. Toast them with the oats in a dry pan over medium heat for 3 to 4 minutes, stirring, until they smell nutty.",
+        "tip": "Take them off the heat at once; oats go from golden to burnt quickly."
+      },
+      {
+        "text": "Grate the apple with the skin on and mix it with the cinnamon and skyr.",
+        "tip": "A sour apple works best against the honey."
+      },
+      "Top with the warm oats and nuts and the honey."
+    ],
+    "tags": [
+      "high-protein",
+      "quick",
+      "vegetarian"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "pan",
+      "grater",
+      "bowl"
+    ],
+    "illustration": "🍎"
+  },
+  {
+    "id": "svjezi-sir-s-paprikom",
+    "title": "Fresh cheese with paprika and peppers",
+    "description": "A bowl of svježi sir stirred with a little sour cream and red paprika, the way it is eaten around Zagreb, with raw peppers and bread.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "croatian-continental",
+    "family": "snacks",
+    "servings": 1,
+    "prepMinutes": 6,
+    "cookMinutes": 0,
+    "difficulty": "easy",
+    "mainProtein": "dairy",
+    "ingredients": [
+      {
+        "id": "cottage-cheese",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "id": "sour-cream",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "id": "paprika-powder",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "note": "sweet"
+      },
+      {
+        "id": "bell-pepper",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "id": "bread",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "id": "salt",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Mash the cheese with the sour cream, paprika and salt, leaving some lumps.",
+        "tip": "Give it five minutes in the fridge if you can; the paprika colours and flavours the cream."
+      },
+      "Cut the pepper into strips and eat everything with the bread."
+    ],
+    "tags": [
+      "high-protein",
+      "quick",
+      "vegetarian",
+      "no-cook"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "bowl"
+    ],
+    "illustration": "🫑"
+  },
+  {
+    "id": "egg-ham-sandwich",
+    "title": "Egg and ham sandwich",
+    "description": "Two boiled eggs and ham between slices of bread with mustard and something crisp. Fills you up and travels well.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "everyday",
+    "family": "bread",
+    "servings": 1,
+    "prepMinutes": 6,
+    "cookMinutes": 9,
+    "difficulty": "easy",
+    "mainProtein": "eggs",
+    "ingredients": [
+      {
+        "id": "eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "ham",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "id": "bread",
+        "quantity": 80,
+        "unit": "g",
+        "note": "2 slices"
+      },
+      {
+        "id": "lettuce",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "id": "mustard",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "skyr",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Boil the eggs for 9 minutes, then cool them under cold water and peel them.",
+        "tip": "Boil four at once: unpeeled, they keep in the fridge for tomorrow."
+      },
+      "Mix the skyr with the mustard and spread it on both slices.",
+      "Slice the eggs and build the sandwich with the ham and lettuce."
+    ],
+    "tags": [
+      "high-protein",
+      "quick"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "small pot"
+    ],
+    "illustration": "🥪"
+  },
+  {
+    "id": "tuna-corn-sandwich",
+    "title": "Tuna and sweetcorn sandwich",
+    "description": "Tuna mixed with skyr instead of mayonnaise: creamy, light, and one of the cheapest ways to eat 30 g of protein.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "everyday",
+    "family": "bread",
+    "servings": 1,
+    "prepMinutes": 6,
+    "cookMinutes": 0,
+    "difficulty": "easy",
+    "mainProtein": "fish",
+    "ingredients": [
+      {
+        "id": "tuna-canned",
+        "quantity": 80,
+        "unit": "g",
+        "note": "drained"
+      },
+      {
+        "id": "bread",
+        "quantity": 80,
+        "unit": "g",
+        "note": "2 slices"
+      },
+      {
+        "id": "skyr",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "id": "sweetcorn",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "id": "lettuce",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "id": "lemon",
+        "quantity": 0.25,
+        "unit": "piece"
+      },
+      {
+        "id": "black-pepper",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Drain the tuna well. Mix it with the skyr, sweetcorn, a squeeze of lemon and pepper.",
+        "tip": "Press the tuna dry with a fork, or the bread goes soft."
+      },
+      "Fill the bread with the tuna and the lettuce."
+    ],
+    "tags": [
+      "high-protein",
+      "quick",
+      "no-cook"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "bowl"
+    ],
+    "illustration": "🐟"
+  },
+  {
+    "id": "sardine-toast-lemon",
+    "title": "Sardines on toast with lemon",
+    "description": "A can of sardines on hot toast with tomato and lemon. Croatian, cheap, and full of protein and good fats.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "croatian-dalmatian",
+    "family": "bread",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 2,
+    "difficulty": "easy",
+    "mainProtein": "fish",
+    "ingredients": [
+      {
+        "id": "sardines-canned",
+        "quantity": 90,
+        "unit": "g",
+        "note": "drained"
+      },
+      {
+        "id": "bread",
+        "quantity": 70,
+        "unit": "g",
+        "note": "2 slices"
+      },
+      {
+        "id": "tomato",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "id": "lemon",
+        "quantity": 0.25,
+        "unit": "piece"
+      },
+      {
+        "id": "parsley",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "id": "black-pepper",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "steps": [
+      "Toast the bread and rub it with the cut side of the tomato, then slice what is left.",
+      {
+        "text": "Lay the sardines on the toast with the tomato slices. Squeeze over the lemon and add parsley and pepper.",
+        "tip": "The bones are soft and safe to eat, and rich in calcium."
+      }
+    ],
+    "tags": [
+      "high-protein",
+      "quick"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "toaster"
+    ],
+    "illustration": "🐟"
+  },
+  {
+    "id": "chicken-skyr-wrap",
+    "title": "Chicken wrap with skyr sauce",
+    "description": "Quick pan-fried chicken in a soft tortilla with crisp lettuce and a cool garlic sauce made from skyr.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "everyday",
+    "family": "bread",
+    "servings": 1,
+    "prepMinutes": 8,
+    "cookMinutes": 7,
+    "difficulty": "easy",
+    "mainProtein": "chicken",
+    "ingredients": [
+      {
+        "id": "chicken-breast",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "id": "tortillas",
+        "quantity": 60,
+        "unit": "g",
+        "note": "1 large"
+      },
+      {
+        "id": "skyr",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "id": "lettuce",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "id": "cucumber",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "id": "garlic",
+        "quantity": 2,
+        "unit": "g",
+        "note": "one small clove"
+      },
+      {
+        "id": "sunflower-oil",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "salt",
+        "quantity": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "paprika-powder",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Cut the chicken into thin strips and toss it with the paprika and salt. Fry it in the oil over high heat for 5 to 6 minutes, until no pink is left.",
+        "tip": "Cooked chicken left from dinner is even quicker: just warm it."
+      },
+      "Grate the garlic into the skyr. Slice the cucumber.",
+      "Warm the tortilla for 20 seconds in the empty pan. Fill it, spoon over the sauce and roll it up."
+    ],
+    "tags": [
+      "high-protein",
+      "quick"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "pan"
+    ],
+    "illustration": "🌯"
+  },
+  {
+    "id": "cocoa-banana-milkshake",
+    "title": "Cocoa banana shake with skyr",
+    "description": "Tastes like a chocolate milkshake, but it is milk, skyr and a ripe banana. Good right after training.",
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "everyday",
+    "family": "fruit",
+    "servings": 1,
+    "prepMinutes": 4,
+    "cookMinutes": 0,
+    "difficulty": "easy",
+    "mainProtein": "dairy",
+    "ingredients": [
+      {
+        "id": "milk",
+        "quantity": 300,
+        "unit": "ml"
+      },
+      {
+        "id": "skyr",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "id": "banana",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "cocoa",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Put everything in the blender, the milk first, and blend for 30 seconds.",
+        "tip": "A frozen banana makes it thick and cold without ice."
+      },
+      "Drink it soon: it separates after an hour. If it does, shake it."
+    ],
+    "tags": [
+      "high-protein",
+      "quick",
+      "vegetarian",
+      "no-cook"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "blender"
+    ],
+    "illustration": "🥤"
+  },
+  {
+    "id": "oat-banana-training-shake",
+    "title": "Big breakfast shake without powder",
+    "description": "A whole breakfast in a glass for training days: milk, oats, banana, peanut butter, and skyr in place of protein powder.",
+    "mealTypes": [
+      "breakfast"
+    ],
+    "cuisine": "everyday",
+    "family": "fruit",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 0,
+    "difficulty": "easy",
+    "mainProtein": "dairy",
+    "ingredients": [
+      {
+        "id": "milk",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "id": "skyr",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "id": "oats",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "id": "banana",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "peanut-butter",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Blend the oats alone for 20 seconds, until they look like flour.",
+        "tip": "This is what keeps the shake smooth instead of gritty."
+      },
+      "Add everything else and blend for 40 seconds.",
+      {
+        "text": "Drink half with breakfast and the rest within two hours if it feels like a lot.",
+        "tip": "If you use whey powder, one scoop (30 g) replaces the skyr. Then use 500 ml of milk."
+      }
+    ],
+    "tags": [
+      "high-protein",
+      "quick",
+      "vegetarian",
+      "no-cook"
+    ],
+    "keepsDays": 0,
+    "equipment": [
+      "blender"
+    ],
+    "illustration": "🥤"
+  }
+]

@@ -19,7 +19,11 @@ export interface Trainee {
   protein: number; // g
   /** kcal of the meals this person already has outside the plan (a breakfast shake), used when that meal is not planned here. */
   own?: Partial<Record<MainSlot, number>>;
+  /** What to buy for the breakfast and snack this person has outside the plan (see OWN_FOOD in coach.ts). Not set = the usual one, null = nothing. */
+  shop?: Partial<Record<OwnSlot, string | null>>;
 }
+
+export type OwnSlot = 'breakfast' | 'snack';
 
 export interface Settings {
   onboarded: boolean;
@@ -69,6 +73,8 @@ export interface SavedPlan {
   taken?: Record<number, Amount[]>;
   /** Dishes eaten in the two weeks before this plan (they get a rest). */
   recent?: string[];
+  /** Days of this plan whose own food (shake, snack) already came out of the pantry. */
+  ownDays?: number;
   /** Made with "Plan a week of favourites". */
   favourites?: boolean;
 }
@@ -187,7 +193,7 @@ export function emptyData(): AppData {
 
 /** The settings that change what a plan looks like. */
 export function settingsKey(s: Settings): string {
-  return JSON.stringify([s.adults, s.children, s.budget, s.meals, s.diet, s.dislikes, s.stores.map((x) => x.chain + x.storeId), s.storeMode, s.activeStore, s.energyTarget, s.weekdayMaxMinutes, s.newDishEachWeek, s.cookOnceEatTwice, ...(s.weekendClassic ? [] : ['no-weekend-classic']), ...(s.mealPrep ? ['meal-prep'] : []), ...(s.mealPrep && s.mealPrepBig ? ['meal-prep-big'] : []), ...(s.soup !== 'off' ? [`soup-${s.soup}`] : []), ...(s.salad !== 'off' ? [`salad-${s.salad}`] : []), ...(s.trainee ? [`trainee-${s.trainee.kcal}-${s.trainee.protein}-${JSON.stringify(Object.entries(s.trainee.own ?? {}).sort())}`] : [])]);
+  return JSON.stringify([s.adults, s.children, s.budget, s.meals, s.diet, s.dislikes, s.stores.map((x) => x.chain + x.storeId), s.storeMode, s.activeStore, s.energyTarget, s.weekdayMaxMinutes, s.newDishEachWeek, s.cookOnceEatTwice, ...(s.weekendClassic ? [] : ['no-weekend-classic']), ...(s.mealPrep ? ['meal-prep'] : []), ...(s.mealPrep && s.mealPrepBig ? ['meal-prep-big'] : []), ...(s.soup !== 'off' ? [`soup-${s.soup}`] : []), ...(s.salad !== 'off' ? [`salad-${s.salad}`] : []), ...(s.trainee ? [`trainee-${s.trainee.kcal}-${s.trainee.protein}-${JSON.stringify(Object.entries(s.trainee.own ?? {}).sort())}${s.trainee.shop ? JSON.stringify([s.trainee.shop.breakfast, s.trainee.shop.snack]) : ''}`] : [])]);
 }
 
 // ------------------------------------------------------------------ store
