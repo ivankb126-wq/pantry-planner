@@ -242,6 +242,24 @@ def test_cannellini_tin_is_canned_beans():
         ("ĐUMBIR LISTIĆI NATURA 125g", set()),
         ("Kozice u hrskavom tijestu SK1", set()),
         ("KLC Repovi kozica smrznuti 225 g", {"shrimp"}),
+        ("JAJA DEKO VREĆA 10/1 3cm", set()),
+        ("JAJA SVJEŽA K PLUS M 10/1", {"eggs"}),
+        ("Zorina mast Njega lica SK2", set()),
+        ("MAST SVINJSKA 1 KG PIVAC", {"lard"}),
+        ("LARDO 90g NAR", set()),
+        ("Jadranska srdela s med. biljem", {"sardines-canned"}),
+        ("Konjak riža", set()),
+        ("MREŽICA ZA KOMARCE 100x100 cm", set()),
+        ("SOL FINISH 1.5kg", set()),
+        ("MASLINE S-BUDG.BADEM 350 g", {"olives"}),
+        ("GRISSINI MINI SEZAM 70 g NUTRIBELLA", set()),
+        ("KREKER SEZAM ACTIVE ZONE 250g", {"crackers"}),
+        ("KITEKAT LOSOS 85 G VRECICA", set()),
+        ("Limun 500g mrežica", {"lemon"}),
+        ("TIJESTO SPAGHETTI 1kg GRANO DORO", {"pasta"}),
+        ("NAMAZ HUMMUS CLASSIC 250G SANA", {"hummus"}),
+        ("KOPAR 16g BOČ KOTANY GASTRO", set()),
+        ("ŠIROKI REZANCI SA ŠPINATOM 500g", set()),
     ],
 )
 def test_ready_made_and_non_food_are_left_out(name, expected):
@@ -253,3 +271,9 @@ def test_tiny_pack_of_a_piece_ingredient_is_skipped():
     # crash Plodine's whole price list with a division by zero.
     avocado = BY_ID["avocado"]
     assert pack_for(avocado, "AVOKADO ULJE ARoma 5 g", "", "") is None
+
+
+def test_eggs_priced_per_piece_are_counted():
+    # Lidl gives no count in the name; 1,85 EUR at 0,19 each is 10 eggs, not 162.
+    pack = pack_for(BY_ID["eggs"], "Svježa jaja M", "1", "kg", 1.85, 0.19)
+    assert pack.amount == 10 and not pack.loose

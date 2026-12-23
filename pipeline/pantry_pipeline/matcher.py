@@ -78,18 +78,36 @@ class CompiledIngredient:
     exclude: list[Rule]
 
 
+def _own_words(ing: Ingredient, rule: Rule) -> bool:
+    """True when the ingredient itself is searched with the rule's first word
+    (crackers with KREKER*, olives with MASLIN*), so the rule must not reject it."""
+    own = [w for text in [*ing.include, *ing.keep] for w in Rule(text).words]
+    first, prefix = rule.words[0]
+    return any(first.startswith(w) or (prefix and w.startswith(first)) for w, _ in own if len(w) > 1)
+
+
 class Matcher:
     """settings (from the yml) may hold:
     global_exclude: rules that reject a product for every ingredient
     nonfood_categories: category words that reject a product
     exclude_groups: {name: rules}; applied to every ingredient unless the
                     ingredient lists the group under match.allow
+    not_raw: snacks, ready meals, sauces... that only name an ingredient
+             ("KREKER SEZAM", "NJOKI S MOZZARELLOM"). They reject a product
+             unless the ingredient is searched with that same word itself, or
+             lists it under match.keep.
     """
 
     def __init__(self, ingredients: list[Ingredient], settings: dict | None = None):
         settings = settings or {}
+        not_raw = [Rule(r) for r in settings.get("not_raw", [])]
         self.items = [
-            CompiledIngredient(i, [Rule(r) for r in i.include], [Rule(r) for r in i.exclude]) for i in ingredients
+            CompiledIngredient(
+                i,
+                [Rule(r) for r in i.include],
+                [Rule(r) for r in i.exclude] + [r for r in not_raw if not _own_words(i, r)],
+            )
+            for i in ingredients
         ]
         self.global_exclude = [Rule(r) for r in settings.get("global_exclude", [])]
         self.nonfood_categories = [fold(c) for c in settings.get("nonfood_categories", [])]
@@ -195,6 +213,12 @@ def pack_for(
     if not from_name and not loose and price and unit_price and size.kind in {"mass", "volume", "base"}:
         ratio_amount = price / unit_price * 1000
         if size.amount > 0 and abs(ratio_amount - size.amount) / size.amount > 0.35 and abs(price - unit_price) > 0.011:
+            # Eggs have their unit price per piece: 1,85 EUR at 0,19 each is
+            # 10 eggs, not 9,7 kg of them.
+            count = round(price / unit_price)
+            lo, hi = _sensible_range(ing)
+            if ing.unit == "piece" and ing.packages and max(2, lo) <= count <= hi:
+                return PackInfo(amount=float(count), loose=False)
             size = Size(ratio_amount, size.kind)
     amount = _convert(ing, size)
     # Rounded to 0 (a 10 g product of a 400 g-a-piece ingredient) it would

@@ -52,6 +52,7 @@ class Ingredient:
     loose_ok: bool = False
     tags: list[str] = field(default_factory=list)
     allow: list[str] = field(default_factory=list)  # exclude groups that do not apply
+    keep: list[str] = field(default_factory=list)  # words of settings.not_raw that do not apply
     diet: str = "vegan"  # strictest diet it fits: vegan, vegetarian, pescatarian, meat
     edible: float = 1.0  # part you eat (no bones, shells, peel)
     dried: bool = False  # dried only: skip tins and jars (two weights, "LIM", "OM"...)
@@ -132,6 +133,7 @@ def _parse(item: dict) -> Ingredient:
         loose_ok=bool(item.get("loose", False)),
         tags=[str(x) for x in item.get("tags", [])],
         allow=[str(x) for x in match.get("allow", [])],
+        keep=[str(x) for x in match.get("keep", [])],
         diet=str(item.get("diet", "vegan")),
         edible=float(item.get("edible", 1.0)),
         dried=bool(match.get("dried", False)),
