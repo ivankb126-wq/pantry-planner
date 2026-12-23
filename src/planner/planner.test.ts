@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import content from '../generated/content.json';
 import type { IngredientInfo } from '../lib/nutrition';
 import { MAIN_MIN_KCAL, buildContext, evaluate, mealSize } from './evaluate';
-import { generatePlan, scorePlan, swapMeal } from './planner';
+import { generatePlan, scorePlan, swapMeal, swapOptions } from './planner';
 import { cheapestPurchase } from './pricing';
 import { DEFAULT_SETTINGS, type Meal, type Offer, type PlanInput, type PlannerRecipe } from './types';
 
@@ -472,5 +472,24 @@ describe('a week of favourites', () => {
     expect(liked.length).toBeGreaterThanOrEqual(6);
     expect(used(fav.meals)).toBeGreaterThanOrEqual(liked.length - 1);
     expect(used(usual.meals)).toBeLessThan(used(fav.meals));
+  });
+});
+
+// ------------------------------------------------------------------ choosing a swap
+describe('swap options', () => {
+  it('lists fitting dishes with the cost of the week each would give', () => {
+    const input = baseInput();
+    const plan = generatePlan(input);
+    const i = plan.meals.findIndex((m) => m.slot === 'dinner' && m.source === 'cook');
+    const options = swapOptions(input, plan.meals, i);
+    expect(options.length).toBeGreaterThanOrEqual(12);
+    expect(new Set(options.map((o) => o.recipeId)).size).toBe(options.length);
+    const mains = plan.meals.filter((m) => m.source === 'cook' && (m.slot === 'lunch' || m.slot === 'dinner')).map((m) => m.recipeId);
+    for (const o of options) expect(mains).not.toContain(o.recipeId);
+    // The price shown is the price the week gets.
+    for (const o of options.slice(0, 4)) expect(swapMeal(input, plan.meals, i, { recipeId: o.recipeId }).cost).toBeCloseTo(o.cost, 2);
+    // Not six pastas in a row.
+    const kinds = options.slice(0, 6).map((o) => RECIPES.find((r) => r.id === o.recipeId)!.family);
+    for (const k of kinds) expect(kinds.filter((x) => x === k).length).toBeLessThanOrEqual(2);
   });
 });

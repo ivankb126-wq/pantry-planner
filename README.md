@@ -11,6 +11,7 @@ extras: real deal check, seasonal produce, shopping mode, sharing the list,
 meal prep Sunday, reminders, weekly recap, "I don't have X" and barcode scan),
 plus soup to start and a side salad, stores near me, a week of favourites
 and a whole-week meal prep.
+The week shows one day at a time with a Monday to Sunday strip, or as a whole.
 
 Open it: **https://ivankb126-wq.github.io/pantry-planner/**
 
@@ -84,6 +85,16 @@ OpenStreetMap ([pipeline/pantry_pipeline/locate.py](pipeline/pantry_pipeline/loc
 `python -m pantry_pipeline locate-stores` matches each store by street and
 house number (or by town) and writes `data/store-locations.json`, which the
 price build adds to the store lists. Run it now and then; stores rarely move.
+"Why this week looks like this" ([src/app/why.ts](src/app/why.ts)) reads the
+planner's choices back from the finished plan in plain words: leftovers,
+pots that last, slow weekend dishes, the pantry, real deals, the season.
+Swapping a meal ([src/screens/SwapMeal.tsx](src/screens/SwapMeal.tsx)) lists
+dishes that fit, each with how the week's shopping total changes. With two or
+three stores, the shopping list compares everything in one shop with the
+cheapest of each ([src/screens/StoreCompare.tsx](src/screens/StoreCompare.tsx)).
+Cooking mode starts with "Get everything out", a tick list of the scaled
+amounts. Store badges ([src/ui/StoreIcon.tsx](src/ui/StoreIcon.tsx)) are our
+own letters in each chain's colours, not the shops' logos.
 A home-screen app left open in the background refreshes itself to a new
 version when it comes back, but never while cooking, shopping or prepping
 ([src/app/update.ts](src/app/update.ts)).

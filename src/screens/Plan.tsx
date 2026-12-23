@@ -1,7 +1,7 @@
 // Plan: budget, today's meal, the week, nutrition, leftovers and deals.
 
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { newPlan, restorePlan, saveLeftovers, swap } from '../app/actions';
+import { newPlan, restorePlan, saveLeftovers } from '../app/actions';
 import { INGREDIENTS, RECIPE_BY_ID, ingName } from '../app/catalog';
 import { saleIngredient } from '../app/costs';
 import { photoFor, usePhotos } from '../app/photos';
@@ -9,6 +9,7 @@ import { planProblem, planResult, todayIndex } from '../app/planning';
 import { prepFor, prepThawNotes } from '../app/prep';
 import { lastRecap, weekRecap } from '../app/recap';
 import { soupFreezer } from '../app/soup';
+import { type ReasonIcon, whyWeek } from '../app/why';
 import { type Reminder, dismissReminder, reminders } from '../app/reminders';
 import { activeStores, type PriceData } from '../app/prices';
 import { go } from '../app/router';
@@ -17,14 +18,17 @@ import { dealSaving } from '../lib/deals';
 import { inSeasonIn, monthOf } from '../lib/seasons';
 import { daysBetween, formatAmount, formatEur, formatShortDate, zagrebToday } from '../lib/format';
 import type { Check, MealView, PlanResult } from '../planner/types';
-import { IconCheck, IconClock, IconDown, IconFlame, IconHeart, IconPantry, IconSettings, IconSnow, IconSwap } from '../ui/icons';
-import { DishArt, Screen, Sheet, Toast } from '../ui/kit';
+import { IconCheck, IconChevron, IconClock, IconDown, IconFlame, IconHeart, IconLeaf, IconPantry, IconPlan, IconSettings, IconShopping, IconSnow, IconSwap, IconTag } from '../ui/icons';
+import { DishArt, Screen, Segmented, Sheet, Toast } from '../ui/kit';
 import { SLOT_LABEL, dayLong, dayNum, dayShort, minutes, plural } from '../ui/words';
 import { BackupReminder } from './BackupReminder';
 import { InstallCard } from './Install';
 import { prepRange } from './MealPrep';
 import { CHAIN_NAME, StoreModePicker } from './pickers';
 import { productLabel } from './Shopping';
+import { DishThumb, SwapMealSheet } from './SwapMeal';
+import { readPref, writePref } from '../lib/prefs';
+import { StoreIcon } from '../ui/StoreIcon';
 
 export interface PriceState {
   data: PriceData | null;
@@ -90,12 +94,15 @@ export function PlanScreen({ prices }: { prices: PriceState }) {
   }, [toast]);
 
   const result = data && d.plan && !busy ? planResult(d, data) : null;
-  const doSwap = (index: number) => {
-    if (!data || !d.plan) return;
-    const before = d.plan;
-    const old = RECIPE_BY_ID.get(before.meals[index].recipeId)?.title ?? 'meal';
-    swap(data, index);
-    setToast({ text: `${old} swapped.`, undo: () => restorePlan(before) });
+  // The meal being swapped, and the plan to go back to with Undo.
+  const [swapping, setSwapping] = useState<{ index: number; before: SavedPlan } | null>(null);
+  const doSwap = (index: number) => d.plan && setSwapping({ index, before: d.plan });
+  const swapped = (recipeId: string, change: number) => {
+    const before = swapping!.before;
+    const name = (id: string) => (RECIPE_BY_ID.get(id)?.title ?? 'meal').replace(/\s*\(.*\)$/, '');
+    const week = Math.abs(change) < 0.05 ? 'The week costs the same.' : `The week costs ${formatEur(Math.abs(change))} ${change > 0 ? 'more' : 'less'}.`;
+    setSwapping(null);
+    setToast({ text: `${name(recipeId)} instead of ${name(before.meals[swapping!.index].recipeId)}. ${week}`, undo: () => restorePlan(before) });
   };
 
   return (
@@ -142,6 +149,7 @@ export function PlanScreen({ prices }: { prices: PriceState }) {
         <PlanBody d={d} data={data!} result={result} onSwap={doSwap} onStore={() => (d.settings.stores.length > 1 ? setStoreSheet(true) : go('settings/stores'))} onNewPlan={make} />
       )}
 
+      {swapping && data && d.plan && <SwapMealSheet index={swapping.index} data={data} onSwapped={swapped} onClose={() => setSwapping(null)} />}
       {storeSheet && (
         <Sheet title="Where to shop" sub="Prices and the shopping list follow this choice." onClose={() => setStoreSheet(false)}>
           <StoreModePicker
@@ -210,6 +218,9 @@ function BudgetCard({ d, data, result, onStore }: { d: AppData; data: PriceData;
     <section class="budget-card" aria-label="Budget">
       <div class="budget-top">
         <button class="store-pill" onClick={onStore}>
+          {activeStores(d.settings).map((x) => (
+            <StoreIcon key={x.storeId} chain={x.chain} size={20} />
+          ))}
           {storeSummary(d.settings)} <IconDown size={16} />
         </button>
         <span class={age.old ? 'stale' : ''}>{age.label}</span>
@@ -256,11 +267,6 @@ function TodayCard({ d, result, t, sale, onSwap }: { d: AppData; result: PlanRes
   const r = RECIPE_BY_ID.get(v.recipeId)!;
   const saleName = mealOnSale(v.recipeId, sale);
   const cooked = plan.cooked.includes(i);
-  // The salad bowl shared by lunch and dinner is listed once.
-  const others = result.views
-    .map((x, j) => ({ x, j }))
-    .filter(({ x, j }) => x.day === t && j !== i)
-    .filter(({ x }, k, all) => !sharedBowl(x, all.slice(0, k).map((o) => o.x)));
   const from = v.leftover ? plan.meals[i].from : undefined;
   return (
     <section class="today-card" aria-label="Today">
@@ -303,19 +309,6 @@ function TodayCard({ d, result, t, sale, onSwap }: { d: AppData; result: PlanRes
               {kind === 'freeze' ? <IconSnow size={16} /> : <IconClock size={16} />} {text}
             </p>
           ))}
-        {others.length > 0 && (
-          <ul class="also-today">
-            {others.map(({ x, j }) => (
-              <li key={j}>
-                <a href={`#/recipe/${x.recipeId}?meal=${j}`}>
-                  <span class="slot">{SLOT_LABEL[x.slot]}</span>
-                  <span class="grow">{x.title}</span>
-                  {plan.cooked.includes(j) && <IconCheck size={16} />}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </section>
   );
@@ -340,64 +333,166 @@ function CheckChips({ checks }: { checks: Check[] }) {
 }
 
 function WeekList({ d, result, t, sale }: { d: AppData; result: PlanResult; t: number; sale: Set<string> }) {
-  const plan = d.plan!;
-  const days = [0, 1, 2, 3, 4, 5, 6];
+  const [mode, setModeState] = useState<'day' | 'week'>(() => readPref<'day' | 'week'>('week-view') ?? 'day');
+  const setMode = (m: 'day' | 'week') => {
+    setModeState(m);
+    writePref('week-view', m);
+  };
+  const today = Math.min(6, Math.max(0, t));
+  const [picked, setDay] = useState(today);
+  const [why, setWhy] = useState(false);
+  const days = [0, 1, 2, 3, 4, 5, 6].filter((x) => result.views.some((v) => v.day === x));
+  const day = days.includes(picked) ? picked : (days[0] ?? 0);
+  // A new plan, or a new morning, starts on today again.
+  useEffect(() => setDay(today), [d.plan!.createdAt, today]);
+
   return (
     <section class="card week" aria-label="The week">
       <h2>The week</h2>
-      {days.map((day) => {
-        const all = result.views.map((v, i) => ({ v, i })).filter(({ v }) => v.day === day);
-        if (!all.length) return null;
-        // One row for the salad bowl (or soup pot) shared by lunch and dinner.
-        const meals = all.filter(({ v }, k) => !sharedBowl(v, all.slice(0, k).map((o) => o.v)));
-        const both = (v: MealView) => sharedBowl(v, all.map((o) => o.v).filter((o) => o !== v));
-        const date = meals[0].v.date;
-        const dayCost = all.reduce((s, m) => s + m.v.cost, 0);
-        return (
-          <div key={day} class={`day-block${day === t ? ' today' : ''}${day < t ? ' past' : ''}`}>
-            <div class="day-col" aria-label={dayLong(date)}>
-              <span>{dayShort(date)}</span>
-              <strong>{dayNum(date)}</strong>
-            </div>
-            <ul class="day-meals">
-              {meals.map(({ v, i }) => {
-                const cooked = plan.cooked.includes(i);
-                const extra = v.slot === 'starter' || v.slot === 'side';
-                return (
-                  <li key={i} class={extra ? 'extra' : undefined}>
-                    <a href={`#/recipe/${v.recipeId}?meal=${i}`} class={cooked ? 'cooked' : ''}>
-                      <span class="grow">
-                        <span class="meal-title">
-                          {cooked && <IconCheck size={15} />} {v.title}
-                        </span>
-                        <span class="meal-meta">
-                          {SLOT_LABEL[v.slot]}
-                          {both(v) && ' · lunch and dinner'} · {v.leftover ? leftoverNote(plan, i, result) : minutes(v.minutes)} · {v.kcal} kcal
-                          {!v.leftover && batchNote(plan, i, result)}
-                          {!v.leftover && RECIPE_BY_ID.get(v.recipeId)?.ahead && ' · start the day before'}
-                          {v.newDish && d.history.length >= 5 && <span class="tag purple">New</span>}
-                          {!v.leftover && mealOnSale(v.recipeId, sale) && <span class="tag teal">Sale</span>}
-                        </span>
-                      </span>
-                      <span class="meal-cost">{v.leftover ? '' : formatEur(v.cost)}</span>
-                    </a>
-                  </li>
-                );
-              })}
-              {[...tonightNotes(plan, result, day), ...prepThawNotes(d, day).map((text) => ({ text, kind: 'freeze' as const }))].map(({ text, kind }) => (
-                <li key={text} class="ahead-note">
-                  {kind === 'freeze' ? <IconSnow size={15} /> : <IconClock size={15} />} {text}
-                </li>
-              ))}
-              <li class="day-total">
-                <span class="grow">Day</span>
-                <span>{formatEur(dayCost)}</span>
-              </li>
-            </ul>
+      <Segmented
+        label="Show"
+        options={[
+          { id: 'day', label: 'By day' },
+          { id: 'week', label: 'Whole week' },
+        ]}
+        value={mode}
+        onChange={setMode}
+      />
+      {mode === 'day' ? (
+        <>
+          <div class="day-strip" role="group" aria-label="Day">
+            {days.map((x) => {
+              const v = result.views.find((y) => y.day === x)!;
+              return (
+                <button key={x} class={`${x === day ? 'on' : ''}${x === t ? ' today' : ''}${x < t ? ' past' : ''}`} aria-pressed={x === day} aria-label={`${dayLong(v.date)}${x === t ? ', today' : ''}`} onClick={() => setDay(x)}>
+                  <span>{dayShort(v.date)}</span>
+                  <strong>{dayNum(v.date)}</strong>
+                </button>
+              );
+            })}
           </div>
-        );
-      })}
+          <DayMeals d={d} result={result} t={t} day={day} sale={sale} big />
+        </>
+      ) : (
+        days.map((x) => {
+          const date = result.views.find((v) => v.day === x)!.date;
+          return (
+            <div key={x} class={`day-block${x === t ? ' today' : ''}${x < t ? ' past' : ''}`}>
+              <div class="day-col" aria-label={dayLong(date)}>
+                <span>{dayShort(date)}</span>
+                <strong>{dayNum(date)}</strong>
+              </div>
+              <DayMeals d={d} result={result} t={t} day={x} sale={sale} />
+            </div>
+          );
+        })
+      )}
+      <button class="why-row" onClick={() => setWhy(true)}>
+        <span class="grow">Why this week looks like this</span>
+        <IconChevron size={18} />
+      </button>
+      {why && <WhySheet d={d} result={result} onClose={() => setWhy(false)} />}
     </section>
+  );
+}
+
+/** One day's meals: as a card of its own (big, with photos) or a block of the whole week. */
+function DayMeals({ d, result, t, day, sale, big = false }: { d: AppData; result: PlanResult; t: number; day: number; sale: Set<string>; big?: boolean }) {
+  const plan = d.plan!;
+  const all = result.views.map((v, i) => ({ v, i })).filter(({ v }) => v.day === day);
+  // One row for the salad bowl (or soup pot) shared by lunch and dinner.
+  const meals = all.filter(({ v }, k) => !sharedBowl(v, all.slice(0, k).map((o) => o.v)));
+  const both = (v: MealView) => sharedBowl(v, all.map((o) => o.v).filter((o) => o !== v));
+  const kcal = all.reduce((s, m) => s + m.v.kcal, 0);
+  // Today's notes are already on the Today card just above.
+  const notes = big && day === t ? [] : [...tonightNotes(plan, result, day), ...prepThawNotes(d, day).map((text) => ({ text, kind: 'freeze' as const }))];
+  return (
+    <>
+      {big && (
+        <p class="day-head">
+          <strong>
+            {day === t ? 'Today, ' : ''}
+            {dayLong(all[0].v.date)}
+          </strong>{' '}
+          {kcal} kcal each
+        </p>
+      )}
+      <ul class={`day-meals${big ? ' big' : ''}`}>
+        {meals.map(({ v, i }) => {
+          const cooked = plan.cooked.includes(i);
+          const extra = v.slot === 'starter' || v.slot === 'side';
+          return (
+            <li key={i} class={extra && !big ? 'extra' : undefined}>
+              <a href={`#/recipe/${v.recipeId}?meal=${i}`} class={cooked ? 'cooked' : ''}>
+                {big && <DishThumb id={v.recipeId} size={56} />}
+                <span class="grow">
+                  <span class="meal-title">
+                    {cooked && <IconCheck size={15} />} {v.title}
+                  </span>
+                  <span class="meal-meta">
+                    {SLOT_LABEL[v.slot]}
+                    {both(v) && ' · lunch and dinner'} · {v.leftover ? leftoverNote(plan, i, result) : minutes(v.minutes)} · {v.kcal} kcal
+                    {!v.leftover && batchNote(plan, i, result)}
+                    {!v.leftover && RECIPE_BY_ID.get(v.recipeId)?.ahead && ' · start the day before'}
+                    {v.newDish && d.history.length >= 5 && <span class="tag purple">New</span>}
+                    {!v.leftover && mealOnSale(v.recipeId, sale) && <span class="tag teal">Sale</span>}
+                  </span>
+                </span>
+                <span class="meal-cost">{v.leftover ? '' : formatEur(v.cost)}</span>
+              </a>
+            </li>
+          );
+        })}
+        {notes.map(({ text, kind }) => (
+          <li key={text} class="ahead-note">
+            {kind === 'freeze' ? <IconSnow size={15} /> : <IconClock size={15} />} {text}
+          </li>
+        ))}
+        <li class="day-total">
+          <span class="grow">Day</span>
+          <span>{formatEur(all.reduce((s, m) => s + m.v.cost, 0))}</span>
+        </li>
+      </ul>
+    </>
+  );
+}
+
+const WHY_ICON: Record<ReasonIcon, typeof IconCheck> = {
+  twice: IconSwap,
+  pot: IconFlame,
+  clock: IconClock,
+  home: IconPantry,
+  deal: IconTag,
+  season: IconLeaf,
+  packs: IconShopping,
+  plate: IconPlan,
+  check: IconCheck,
+  heart: IconHeart,
+};
+
+function WhySheet({ d, result, onClose }: { d: AppData; result: PlanResult; onClose: () => void }) {
+  return (
+    <Sheet title="Why this week looks like this" onClose={onClose}>
+      <ul class="why-list">
+        {whyWeek(d, result).map((r) => {
+          const Icon = WHY_ICON[r.icon];
+          return (
+            <li key={r.title}>
+              <span class="why-icon" aria-hidden="true">
+                <Icon size={20} />
+              </span>
+              <span>
+                <strong>{r.title}</strong>
+                <span>{r.text}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <button class="btn-primary wide" onClick={onClose}>
+        Got it
+      </button>
+    </Sheet>
   );
 }
 

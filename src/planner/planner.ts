@@ -398,6 +398,41 @@ export function swapMeal(
   index: number,
   opts: { recipeId?: string; avoid?: string[]; seed?: number } = {},
 ): PlanResult {
+  const { ctx, scored } = scoreSwaps(input, meals, index, opts);
+  const rnd = mulberry32(opts.seed ?? input.seed);
+  if (!scored.length) return evaluate(ctx, meals);
+  // A little randomness among the top 3 so repeated swaps feel fresh.
+  const top = scored.slice(0, Math.min(3, scored.length));
+  return top[Math.floor(rnd() * top.length)].res;
+}
+
+export interface SwapOption {
+  recipeId: string;
+  cost: number; // the whole week's shopping with this dish instead
+}
+
+/** The best dishes to swap a meal for, best first, no more than two of a kind in a row of six. */
+export function swapOptions(input: PlanInput, meals: Meal[], index: number, count = 18): SwapOption[] {
+  const { ctx, scored } = scoreSwaps(input, meals, index);
+  const out: SwapOption[] = [];
+  const later: SwapOption[] = [];
+  for (const { id, res } of scored) {
+    if (out.length >= count) break;
+    const family = ctx.recipes.get(id)?.family;
+    const page = out.slice(out.length - (out.length % 6));
+    const same = page.filter((o) => ctx.recipes.get(o.recipeId)?.family === family).length;
+    (same >= 2 ? later : out).push({ recipeId: id, cost: res.cost });
+  }
+  return [...out, ...later].slice(0, count);
+}
+
+/** Every dish that fits the slot, with the week it would give, best first. */
+function scoreSwaps(
+  input: PlanInput,
+  meals: Meal[],
+  index: number,
+  opts: { recipeId?: string; avoid?: string[] } = {},
+): { ctx: Context; scored: { id: string; res: PlanResult }[] } {
   const ctx = buildContext(input);
   const pools = buildPools(ctx);
   const target = meals[index];
@@ -409,8 +444,7 @@ export function swapMeal(
   const options = opts.recipeId
     ? [opts.recipeId]
     : pools.get(target.slot, target.day).filter((id) => !avoid.has(id) && !(isMain && cookedMains.has(id)));
-  const rnd = mulberry32(opts.seed ?? input.seed);
-  const scored: { res: PlanResult; s: number }[] = [];
+  const scored: { id: string; res: PlanResult }[] = [];
   for (const id of options) {
     const next = meals.map((m) => ({ ...m }));
     next[index] = cookAt(target, id);
@@ -423,11 +457,8 @@ export function swapMeal(
           : m,
     );
     const res = evaluate(ctx, repair(ctx, fixed));
-    scored.push({ res, s: res.score });
+    scored.push({ id, res });
   }
-  if (!scored.length) return evaluate(ctx, meals);
-  scored.sort((a, b) => a.s - b.s);
-  // A little randomness among the top 3 so repeated swaps feel fresh.
-  const top = scored.slice(0, Math.min(3, scored.length));
-  return top[Math.floor(rnd() * top.length)].res;
+  scored.sort((a, b) => a.res.score - b.res.score);
+  return { ctx, scored };
 }

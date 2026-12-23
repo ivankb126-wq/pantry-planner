@@ -5,13 +5,15 @@ import { cookedOutsidePlan, rate, ratingOf, setCooked } from '../app/actions';
 import { INGREDIENTS, RECIPE_BY_ID } from '../app/catalog';
 import { mealPortions, takenText } from '../app/pantry';
 import { portionsFor, scaledIngredients } from '../app/planning';
+import { prepNote } from '../app/prep';
 import { back, go } from '../app/router';
 import { type Amount, useApp } from '../app/state';
 import { scaleStep, stepText, stepTip } from '../lib/nutrition';
 import { wholeServings } from '../planner/evaluate';
-import { IconClose, IconThumbDown, IconThumbUp } from '../ui/icons';
+import { IconCheck, IconClose, IconThumbDown, IconThumbUp } from '../ui/icons';
 import { Empty, Screen, Sheet } from '../ui/kit';
 import { useWakeLock } from '../ui/wakeLock';
+import { minutes } from '../ui/words';
 import { fold } from './pickers';
 
 /**
@@ -133,7 +135,9 @@ function Timer({ minutes }: { minutes: number }) {
 export function Cooking({ id, mealParam }: { id: string; mealParam: string | null }) {
   const d = useApp();
   const r = RECIPE_BY_ID.get(id);
-  const [step, setStep] = useState(0);
+  // -1 is "Before you start": everything to get out.
+  const [step, setStep] = useState(-1);
+  const [got, setGot] = useState<string[]>([]);
   const [finished, setFinished] = useState<{ taken: Amount[]; undo?: () => void } | null>(null);
   const awake = useWakeLock();
 
@@ -153,8 +157,9 @@ export function Cooking({ id, mealParam }: { id: string; mealParam: string | nul
   // A plan meal is cooked for its eaters plus any later leftover or batch meals.
   const portions = wholeServings(mealIndex != null ? mealPortions(d.plan!, mealIndex, d.settings) : portionsFor(d.settings));
   const factor = portions / r.servings;
-  const text = scaleStep(stepText(r.steps[step]), factor);
-  const rawTip = stepTip(r.steps[step]);
+  const current = r.steps[Math.max(0, step)];
+  const text = scaleStep(stepText(current), factor);
+  const rawTip = stepTip(current);
   const tip = rawTip && scaleStep(rawTip, factor);
   const mins = stepMinutes(text);
   // Swaps chosen with "Don't have it?" live on the meal that is cooked.
@@ -175,6 +180,53 @@ export function Cooking({ id, mealParam }: { id: string; mealParam: string | nul
       setFinished({ taken, undo: already ? undefined : () => setCooked(mealIndex, false) });
     } else setFinished(cookedOutsidePlan(id));
   };
+
+  if (step < 0) {
+    const ready = mealIndex != null ? prepNote(d, mealIndex) : null;
+    return (
+      <Screen tabs={false} glow="orange">
+        <div class="cook-top">
+          <button class="icon-btn" aria-label="Close cooking mode" onClick={() => back('plan')}>
+            <IconClose />
+          </button>
+          <span class="cook-count">Before you start</span>
+          <span class={`screen-on${awake ? ' on' : ''}`}>{awake ? 'Screen on' : ''}</span>
+        </div>
+        <h1 class="cook-recipe">{r.title}</h1>
+        <p class="cook-before-title">Get everything out</p>
+        <p class="sub">
+          For {portions} {portions === 1 ? 'serving' : 'servings'}, about {minutes(r.facts.totalMinutes)}. Tick things off if it helps.
+        </p>
+        {ready && <p class="step-tip">{ready}</p>}
+        <ul class="get-out" aria-label="Ingredients">
+          {ings.map((i) => {
+            const on = got.includes(i.id);
+            return (
+              <li key={i.id}>
+                <label class={on ? 'done' : ''}>
+                  <input type="checkbox" checked={on} onChange={() => setGot(on ? got.filter((x) => x !== i.id) : [...got, i.id])} />
+                  <span class="box" aria-hidden="true">
+                    {on && <IconCheck size={18} />}
+                  </span>
+                  <strong class="amount">{i.display}</strong>
+                  <span class="grow">
+                    {i.name}
+                    {i.insteadOf ? ` (instead of ${INGREDIENTS[i.insteadOf]?.name.toLowerCase()})` : i.optional ? ' (optional)' : ''}
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        {r.equipment.length > 0 && <p class="sub">You will also need: {r.equipment.join(', ')}.</p>}
+        <div class="cook-bar">
+          <button class="btn-primary grow" onClick={() => setStep(0)}>
+            Start with step 1
+          </button>
+        </div>
+      </Screen>
+    );
+  }
 
   return (
     <Screen tabs={false} glow="orange">
@@ -220,7 +272,7 @@ export function Cooking({ id, mealParam }: { id: string; mealParam: string | nul
       )}
 
       <div class="cook-bar">
-        <button class="btn-ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
+        <button class="btn-ghost" onClick={() => setStep(step - 1)}>
           Back
         </button>
         {step < n - 1 ? (

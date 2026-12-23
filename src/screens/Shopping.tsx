@@ -15,7 +15,9 @@ import { ESTIMATE } from '../planner/evaluate';
 import type { PlanResult, ShoppingLine } from '../planner/types';
 import { IconCheck, IconClose, IconShare } from '../ui/icons';
 import { Empty, Screen, Segmented, Toast, useToast } from '../ui/kit';
+import { StoreIcon } from '../ui/StoreIcon';
 import type { PriceState } from './Plan';
+import { StoreCompare } from './StoreCompare';
 import { RunningLow } from './RunningLow';
 
 export type ShopLine = ShoppingLine & { extra?: boolean };
@@ -260,6 +262,8 @@ export function ShoppingScreen({ prices }: { prices: PriceState }) {
         </button>
       </div>
 
+      <StoreCompare />
+
       {stores.length > 1 && <Segmented label="Store" options={[{ id: 'all', label: 'All' }, ...stores.map((s) => ({ id: s, label: tabName(s) }))]} value={tab} onChange={setTab} />}
 
       {shown.map((store) => {
@@ -269,7 +273,9 @@ export function ShoppingScreen({ prices }: { prices: PriceState }) {
         return (
           <section key={store} class="card shop-store">
             <div class="card-head">
-              <h2>{storeName(store)}</h2>
+              <h2 class="store-head">
+                <StoreIcon label={store} size={28} /> {storeName(store)}
+              </h2>
               <span class="store-total">{formatEur(storeTotal)}</span>
             </div>
             {store === ESTIMATE && <p class="sub">Your store does not list these today, so the price is a typical one.</p>}

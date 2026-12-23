@@ -249,6 +249,7 @@ def test_cannellini_tin_is_canned_beans():
         ("LARDO 90g NAR", set()),
         ("Jadranska srdela s med. biljem", {"sardines-canned"}),
         ("Konjak riža", set()),
+        ("PAPRIKA SLATKA MLJEVENA 100 G VRECICA", {"paprika-powder"}),
         ("MREŽICA ZA KOMARCE 100x100 cm", set()),
         ("SOL FINISH 1.5kg", set()),
         ("MASLINE S-BUDG.BADEM 350 g", {"olives"}),

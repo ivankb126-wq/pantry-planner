@@ -8,8 +8,10 @@ import { buyFor, priceIndex, saleIngredient, servingCost } from '../app/costs';
 import { lineQuantity, productLabel } from './Shopping';
 import { planResult, portionsFor, scaledIngredients } from '../app/planning';
 import { prepNote } from '../app/prep';
+import { whyMeal } from '../app/why';
 import { back, go } from '../app/router';
 import { type AppData, getData, useApp } from '../app/state';
+import { SwapMealSheet } from './SwapMeal';
 import { SwapSheet, canSwap } from './SwapSheet';
 import type { MealSubs } from '../lib/substitutes';
 import { formatAmount, formatEur, zagrebToday } from '../lib/format';
@@ -90,6 +92,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
   // (leftovers follow it); outside the plan they only change this page.
   const [localSubs, setLocalSubs] = useState<MealSubs>({});
   const [swapFor, setSwapFor] = useState<string | null>(null);
+  const [swapMeal, setSwapMeal] = useState(false);
   usePhotos();
 
   if (!r) {
@@ -104,6 +107,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
   const idx = prices.data ? priceIndex(prices.data) : null;
   const perServing = idx ? servingCost(r, idx) : null;
   const view = mealIndex != null && result ? result.views[mealIndex] : null;
+  const why = mealIndex != null && result ? whyMeal(d, result, mealIndex) : null;
   const perPerson = view && !view.leftover && view.portions ? view.cost / view.portions : perServing;
   const sale = idx ? saleIngredient(r, idx) : null;
   const seasonal = seasonalIngredients(r, INGREDIENTS, monthOf(zagrebToday()));
@@ -192,6 +196,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
             In your plan: <strong>{dayLong(view.date)} {SLOT_LABEL[view.slot].toLowerCase()}</strong>
             {view.leftover && ' (leftovers)'}
           </p>
+          {why && <p class="sub">Why this dish: {why[0].toLowerCase() + why.slice(1)}</p>}
           {!view.leftover && cookFor > portionsFor(d.settings) + 0.5 && (
             <p class="sub">
               {laterMeals > 0
@@ -226,10 +231,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
             <button
               class="btn-ghost"
               disabled={!prices.data}
-              onClick={() => {
-                swap(prices.data!, mealIndex);
-                go('plan');
-              }}
+              onClick={() => setSwapMeal(true)}
             >
               <IconSwap size={18} /> Swap
             </button>
@@ -375,6 +377,7 @@ export function RecipeDetail({ id, mealParam, prices }: { id: string; mealParam:
           onClose={() => setSwapFor(null)}
         />
       )}
+      {swapMeal && mealIndex != null && prices.data && <SwapMealSheet index={mealIndex} data={prices.data} onSwapped={() => go('plan')} onClose={() => setSwapMeal(false)} />}
       {sheet === 'down' && (
         <ThumbsDownSheet
           title={r.title}

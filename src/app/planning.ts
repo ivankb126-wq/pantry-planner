@@ -4,7 +4,7 @@ import { zagrebToday } from '../lib/format';
 import { toIngredientUnit } from '../lib/nutrition';
 import { type MealSubs, swapRatio } from '../lib/substitutes';
 import { CHILD_PORTION, addDays } from '../planner/evaluate';
-import { generatePlan, scorePlan, swapMeal } from '../planner/planner';
+import { generatePlan, scorePlan, swapMeal, swapOptions } from '../planner/planner';
 import type { PantryItem, PlanInput, PlanResult, PlannerRecipe } from '../planner/types';
 import { INGREDIENTS, RECIPES } from './catalog';
 import type { PriceData } from './prices';
@@ -119,6 +119,37 @@ export function swapInPlan(d: AppData, prices: PriceData, index: number, recipeI
     seed: plan.seed + tried.length,
   });
   return { ...plan, meals: res.meals, avoid: { ...plan.avoid, [index]: tried } };
+}
+
+/** Dishes to swap a meal for, and how each changes the cost of the week's shopping. */
+export function swapChoices(d: AppData, prices: PriceData, index: number): { recipeId: string; change: number }[] {
+  const plan = d.plan!;
+  const now = planResult(d, prices)?.cost ?? 0;
+  return swapOptions(planInput(d, prices, plan.seed, plan.startDate, plan.pantryAtStart), plan.meals, index).map((o) => ({
+    recipeId: o.recipeId,
+    change: Math.round((o.cost - now) * 100) / 100,
+  }));
+}
+
+export interface ShopChoice {
+  mode: 'one' | 'cheapest';
+  store: number; // index in settings.stores ('one')
+  cost: number;
+  estimated: number; // items the store(s) do not list, counted at a typical price
+}
+
+/** This week's shopping bought in each store alone, and split over all of them. */
+export function compareStores(d: AppData, all: PriceData, each: PriceData[]): ShopChoice[] {
+  const plan = d.plan;
+  if (!plan || each.length < 2) return [];
+  const cost = (prices: PriceData) => {
+    const r = scorePlan(planInput(d, prices, plan.seed, plan.startDate, plan.pantryAtStart), plan.meals, true);
+    return { cost: r.cost, estimated: r.estimatedPrices.length };
+  };
+  return [
+    { mode: 'cheapest', store: 0, ...cost(all) },
+    ...each.map((prices, store) => ({ mode: 'one' as const, store, ...cost(prices) })),
+  ];
 }
 
 /** Index of the plan's day for today (0..6), or outside that range. */

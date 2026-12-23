@@ -9,6 +9,7 @@ import type { MainSlot } from '../planner/types';
 import { byDistance, formatDistance, roughPlace, uniqueStores } from '../lib/nearby';
 import { IconClose, IconPin, IconSearch } from '../ui/icons';
 import { Chip } from '../ui/kit';
+import { StoreIcon } from '../ui/StoreIcon';
 
 export const fold = (s: string) =>
   s
@@ -101,6 +102,7 @@ export function StorePicker({ stores, onChange }: { stores: StoreChoice[]; onCha
         <ul class="chosen-stores">
           {stores.map((s, i) => (
             <li key={`${s.chain}${s.storeId}`}>
+              <StoreIcon chain={s.chain} size={32} />
               <span class="grow">
                 <strong>{s.label}</strong>
                 <small>{s.address}</small>
@@ -125,6 +127,7 @@ export function StorePicker({ stores, onChange }: { stores: StoreChoice[]; onCha
                   <li key={`${s.chain}${s.id}`}>
                     <button onClick={() => add(s.chain, s)}>
                       <span class="pick-row">
+                        <StoreIcon chain={s.chain} size={24} />
                         <strong>
                           {CHAIN_NAME[s.chain]} {s.city}
                         </strong>
@@ -143,7 +146,7 @@ export function StorePicker({ stores, onChange }: { stores: StoreChoice[]; onCha
               const available = !meta || meta.chains[c]?.available !== false;
               return (
                 <Chip key={c} on={chain === c} onClick={available ? () => setChain(chain === c ? null : c) : undefined}>
-                  {CHAIN_NAME[c]}
+                  <StoreIcon chain={c} size={22} /> {CHAIN_NAME[c]}
                 </Chip>
               );
             })}
@@ -232,6 +235,7 @@ export function StoreModePicker({ s, onChange }: { s: Settings; onChange: (p: Pa
         return (
           <button key={st.storeId} role="radio" aria-checked={on} class={`option${on ? ' on' : ''}`} onClick={() => onChange({ storeMode: 'one', activeStore: i })}>
             <span class="radio" />
+            <StoreIcon chain={st.chain} size={28} />
             <span class="grow">
               Only {st.label}
               <small>Everything from one store.</small>

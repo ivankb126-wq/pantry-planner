@@ -13,6 +13,7 @@ import { IconCheck, IconClose } from '../ui/icons';
 import { Empty, Screen, Toast, useToast } from '../ui/kit';
 import { useWakeLock } from '../ui/wakeLock';
 import type { PriceState } from './Plan';
+import { StoreIcon } from '../ui/StoreIcon';
 import { type ShopLine, basketToPantry, byAisle, isBought, isTicked, lineKey, lineQuantity, productLabel, shoppingData, storeName, toggleLine } from './Shopping';
 
 export function ShoppingMode({ prices, store }: { prices: PriceState; store?: string }) {
@@ -98,7 +99,7 @@ export function ShoppingMode({ prices, store }: { prices: PriceState; store?: st
             if (!left.length) return null;
             return (
               <section key={s} class="mode-store">
-                {stores.length > 1 && <h2 class="mode-store-name">{storeName(s)}</h2>}
+                {stores.length > 1 && <h2 class="mode-store-name store-head"><StoreIcon label={s} size={30} /> {storeName(s)}</h2>}
                 {s === ESTIMATE && <p class="sub">Not listed by your store today: buy these wherever is handy.</p>}
                 {byAisle(left).map((g) => (
                   <div key={g.a} class="mode-aisle">
